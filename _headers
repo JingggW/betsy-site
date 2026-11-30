@@ -12,3 +12,12 @@
 
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
+
+/life/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/life/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/life/index.html
+  Cache-Control: public, max-age=0, must-revalidate
