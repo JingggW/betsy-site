@@ -2,7 +2,7 @@
 // Rolls land where her life actually went; races finish where she actually finished.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  BETSY, BETSY_FAMILY_FACTS, betsyAgeAt, betsyRescueText, betsyStarts, progenyWinRate, quarterOf, type BetsyRace,
+  BETSY, BETSY_FAMILY_FACTS, betsyAgeAt, betsyAnyInjury, betsyRescueText, betsyStarts, progenyWinRate, quarterOf, type BetsyRace,
 } from '../sim/betsy';
 import {
   BREED_IF_KEPT_FEMALE, CATASTROPHIC_BY_QUARTER, CATASTROPHIC_PER_START, GAP_STAY_WEEKS, INJURY_BY_QUARTER, INJURY_PER_START, P_RACE,
@@ -154,7 +154,6 @@ function ThousandBetsys({ races }: { races: BetsyRace[] }) {
   }, [seed, races.length]);
   const lost = run.filter((s) => s === 'lost').length;
   const hurt = run.filter((s) => s === 'hurt').length;
-  const pNoInj = pInj.reduce((a, p) => a * (1 - p), 1);
   return (
     <>
       <div className="legend">
@@ -170,8 +169,8 @@ function ThousandBetsys({ races }: { races: BetsyRace[] }) {
         <span className="muted">This run: {1000 - lost} came home, {hurt} of them after an injury. {lost} did not.</span>
       </div>
       <p className="note">
-        At least one reported injury over {races.length} starts was about {Math.round((1 - pNoInj) * 100)}% likely. Betsy has a scar on her nose. It
-        may be from racing; nobody knows.
+        Only {Math.round((1 - betsyAnyInjury()) * 100)}% of dogs on her schedule would get through all {races.length} races without an injury. Betsy
+        has a scar on her nose; it may be from racing.
       </p>
     </>
   );
@@ -403,8 +402,7 @@ function RetiredStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void
       <Kicker>Retired · {ageText(betsyAgeAt(races[races.length - 1].date))}</Kicker>
       <h1 className="title">She came home</h1>
       <p className="lede">
-        From all {races.length} races. With each quarter’s catastrophic-injury rate, about 1 in {Math.round(1 / (1 - surv))} dogs on her exact schedule
-        would not have.
+        From all {races.length} races. 1 in {Math.round(1 / (1 - surv))} dogs who ran her races would not have.
       </p>
       <ThousandBetsys races={races} />
 

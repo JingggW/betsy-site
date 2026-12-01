@@ -117,23 +117,25 @@ export function betsyLuck(): Hurdle[] {
   const surv = betsySurvival();
   const sire = progenyWinRate(BETSY.breeding.sire.progeny_by_year);
   const strike = BETSY.summary.wins / BETSY.summary.starts;
+  // Short on purpose: the method behind each number is in the "Where the odds come from" panel.
+  const unhurt = 1 - betsyAnyInjury();
+  const lasting = shareRacersWithStarts(starts.length);
   return [
-    { id: 'track', title: 'Made it to the track', chance: O.P_RACE, text: `About ${Math.round(O.P_RACE * 100)}% of NSW pups go on to race.` },
     {
-      id: 'survive', title: `Didn’t die on the track in ${starts.length} starts`, chance: surv,
-      text: `At each quarter’s catastrophic-injury rate (0.5 to 1.1 per 1,000 starts), about 1 in ${Math.round(1 / (1 - surv))} dogs on her exact schedule would not have come home.`,
+      id: 'survive', title: `She came home from all ${starts.length} races`, chance: surv,
+      text: `1 in ${Math.round(1 / (1 - surv))} dogs who ran her races would not have.`,
     },
     {
-      id: 'injury', title: `${starts.length} starts with no reported injury at all`, chance: 1 - betsyAnyInjury(),
-      text: `Only about ${Math.round((1 - betsyAnyInjury()) * 100)}%: (1 − ${O.INJURY_PER_START})^${starts.length}, at ${Math.round(O.INJURY_PER_START * 1000)} reported injuries per 1,000 starts. Most dogs racing that long are injured at least once. That isn’t ${Math.round(betsyAnyInjury() * 100)}% badly hurt: in those years ${Math.round(O.INJURY_MINOR_OR_MEDIUM_SHARE * 100)}% of reported injuries were minor or medium, needing 1 to 21 days off. Betsy has a scar on her nose that may be from racing; nobody knows.`,
+      id: 'injury', title: `Only ${Math.round(unhurt * 100)}% get through ${starts.length} races unhurt`, chance: unhurt,
+      text: `Most injuries mean up to three weeks off. Not all. Betsy has a scar on her nose; it may be from racing.`,
     },
     {
-      id: 'long', title: `Raced ${starts.length} times`, chance: shareRacersWithStarts(starts.length),
-      text: `Only about ${Math.round(shareRacersWithStarts(starts.length) * 100)}% of racers in our model reach ${starts.length} starts.`,
+      id: 'long', title: `She raced ${starts.length} times`, chance: lasting,
+      text: `Only about 1 in ${Math.round(1 / lasting)} racers last that long.`,
     },
     {
-      id: 'strike', title: `Won ${Math.round(strike * 100)}% of her races`, chance: sire.rate,
-      text: `About ${(strike / sire.rate).toFixed(1)} times her sire’s progeny average (${(sire.rate * 100).toFixed(1)}% over ${sire.starts.toLocaleString('en-AU')} starts).`,
+      id: 'strike', title: `She won ${Math.round(strike * 100)}% of her races`, chance: sire.rate,
+      text: `More than twice as often as her father’s other pups.`,
     },
   ];
 }
