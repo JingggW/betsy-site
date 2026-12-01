@@ -2,7 +2,7 @@
 // Rolls land where her life actually went; races finish where she actually finished.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  BETSY, BETSY_FAMILY_FACTS, betsyAgeAt, betsyLuck, betsyRescueText, betsyStarts, progenyWinRate, quarterOf, type BetsyRace,
+  BETSY, BETSY_FAMILY_FACTS, betsyAgeAt, betsyRescueText, betsyStarts, progenyWinRate, quarterOf, type BetsyRace,
 } from '../sim/betsy';
 import {
   BREED_IF_KEPT_FEMALE, CATASTROPHIC_BY_QUARTER, CATASTROPHIC_PER_START, GAP_STAY_WEEKS, INJURY_BY_QUARTER, INJURY_PER_START, P_RACE,
@@ -12,6 +12,7 @@ import { makeRng } from '../sim/rng';
 import { siteAsset } from '../paths';
 import { RiskBar } from './Dice';
 import { CareerStrip, MiniRace } from './Career';
+import { LuckPanel } from './LuckPanel';
 import { Badge, COAT_FILL, Kicker, PupIcon, Screen, pct } from './common';
 import { prefersReducedMotion } from './motion';
 
@@ -571,7 +572,7 @@ function RescueStep({ go }: { go: (p: Phase) => void }) {
       {done && (
         <div className="reveal">
           <p className="big">After {betsyRescueText()}, Betsy goes home.</p>
-          <p>GAP greyhounds wait about {GAP_STAY_WEEKS} weeks on average. At non-profit rescues it is often longer, and slower than ever this year.</p>
+          <p>GAP greyhounds wait about {GAP_STAY_WEEKS} weeks on average. Non-profit rescues rarely publish an average; one South Australian group says foster care lasts about 6 to 8 weeks, occasionally longer. Betsy waited far longer than most.</p>
           <button className="btn" onClick={() => go('home')}>Home</button>
         </div>
       )}
@@ -580,7 +581,6 @@ function RescueStep({ go }: { go: (p: Phase) => void }) {
 }
 
 function HomeStep({ races, onRandom, onBack }: { races: BetsyRace[]; onRandom: () => void; onBack: () => void }) {
-  const luck = useMemo(betsyLuck, []);
   const first = races[0];
   const last = races[races.length - 1];
   const now = Date.now();
@@ -601,22 +601,7 @@ function HomeStep({ races, onRandom, onBack }: { races: BetsyRace[]; onRandom: (
       </div>
       <p className="muted">She has now been retired for far longer than she ever raced.</p>
 
-      <section className="luck" aria-label="Betsy's luck">
-        <h2 className="title title--sm">The hurdles she cleared</h2>
-        <p className="muted">One after another. They aren’t independent, so we don’t multiply them into one number.</p>
-        <ol className="hurdles">
-          {luck.map((h, i) => (
-            <li key={h.id}>
-              <span className="hurdles__n mono">{i + 1}</span>
-              <div>
-                <strong>{h.title}</strong>
-                <div className="hurdles__bar"><span style={{ width: pct(h.chance, 1) }} /></div>
-                <span className="mono">{pct(h.chance, h.chance > 0.9 ? 1 : 0)}</span> <span className="muted">{h.text}</span>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <LuckPanel />
 
       <p className="hand story__sub">most greyhounds don’t get a story like this.</p>
       <div className="row">

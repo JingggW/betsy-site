@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ageText, ordinal, type Birth, type Career as CareerT, type Start } from '../sim/engine';
 import { CATASTROPHIC_PER_START, INJURY_PER_START, MASTERS_AGE_M, MAX_RACE_AGE_M, MINOR_INJURY_LAYOFF_DAYS } from '../sim/odds';
 import { RiskGrid } from './Dice';
-import { Kicker, Screen, pron } from './common';
+import { Kicker, Screen, plural, pron } from './common';
 import { prefersReducedMotion, useFrame } from './motion';
 
 export const RUGS = ['#d7262e', '#141414', '#f4f4f4', '#1f5fbf', '#f2c230', '#1d8a4a', 'stripes', '#f07aa8'];
@@ -255,6 +255,8 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
   const [landed, setLanded] = useState(false);
   const pending = useMemo(() => (phase === 'card' ? career.advance() : career.pending), [phase, career, career.starts.length]);
   const yourBox = pending ? (hash(birth.name + pending.n) % 8) + 1 : 1;
+  // Heading, ticker, strip and tally all read the same list, so they can never disagree.
+  const latest = career.starts[career.starts.length - 1];
 
   // Aged out before the next start.
   useEffect(() => {
@@ -274,8 +276,7 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
         clearInterval(id);
         return;
       }
-      const s = career.next(0);
-      if (s) setLast(s);
+      career.next(0);
       force((x) => x + 1);
     }, 110);
     return () => clearInterval(id);
@@ -283,7 +284,6 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
 
   const finishFF = () => {
     while (!career.done) career.next(0);
-    setLast(career.starts[career.starts.length - 1] ?? null);
     force((x) => x + 1);
   };
 
@@ -291,8 +291,8 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
     const n = career.starts.length;
     const age = ageText(career.ageMonths);
     switch (career.end) {
-      case 'retired': return `${birth.name} retires at ${age}, after ${n} starts.`;
-      case 'aged-out': return `${birth.name} turns 6 and has to stop (the proposed national limit is ${MAX_RACE_AGE_M / 12} years). ${n} starts.`;
+      case 'retired': return `${birth.name} retires at ${age}, after ${plural(n, 'start')}.`;
+      case 'aged-out': return `${birth.name} turns 6 and has to stop (the proposed national limit is ${MAX_RACE_AGE_M / 12} years). ${plural(n, 'start')}.`;
       case 'injured': return `A career-ending injury on ${p.her} ${ordinal(n)} start, at ${age}.`;
       default: return '';
     }
@@ -313,7 +313,9 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
   return (
     <Screen label="Racing career">
       <Kicker>
-        {pending ? `Start ${pending.n} · ${ageText(pending.ageMonths)} old${pending.masters ? ' · Masters' : ''}` : `${career.starts.length} start${career.starts.length === 1 ? '' : 's'}`}
+        {phase === 'ff' || !pending
+          ? `${plural(career.starts.length, 'start')}${latest ? ` · ${ageText(latest.ageMonths)} old` : ''}`
+          : `Start ${pending.n} · ${ageText(pending.ageMonths)} old${pending.masters ? ' · Masters' : ''}`}
       </Kicker>
 
       {phase === 'card' && pending && (
@@ -348,25 +350,30 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
       {phase === 'result' && last && !died && (
         <>
           <h1 className="title">{last.finish === 1 ? 'Winner' : last.injury === 'major' ? 'Pulled up' : ordinal(last.finish!)}</h1>
+          {/* Result and buttons sit above the grid so they're on screen without scrolling. */}
+          <div className="resultbox">
+            {landed ? (
+              <div className="reveal">
+                <p className="big">{resultLine(last, p.she)}</p>
+                {career.done ? (
+                  <>
+                    <p>{endText()}</p>
+                    <button className="btn" onClick={onEnd}>Leave the track</button>
+                  </>
+                ) : (
+                  <div className="row">
+                    <button className="btn" onClick={() => setPhase('card')}>Next start</button>
+                    {career.starts.length >= 2 && (
+                      <button className="btn btn--ghost" onClick={() => setPhase('ff')}>Fast-forward the career</button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="muted">Rolling this start’s risk die…</p>
+            )}
+          </div>
           <RiskGrid u={last.riskU} past={career.starts.slice(0, -1).map((x) => x.riskU)} onLanded={() => setLanded(true)} />
-          {landed && (
-            <div className="reveal">
-              <p className="big">{resultLine(last, p.she)}</p>
-              {career.done ? (
-                <>
-                  <p>{endText()}</p>
-                  <button className="btn" onClick={onEnd}>Leave the track</button>
-                </>
-              ) : (
-                <div className="row">
-                  <button className="btn" onClick={() => setPhase('card')}>Next start</button>
-                  {career.starts.length >= 2 && (
-                    <button className="btn btn--ghost" onClick={() => setPhase('ff')}>Fast-forward the career</button>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
           {career.starts.length >= 2 && <CareerStrip starts={career.starts} debut={career.debutMonths} />}
         </>
       )}
@@ -377,11 +384,11 @@ export function Career({ birth, career, onEnd }: { birth: Birth; career: CareerT
           <CareerStrip starts={career.starts} debut={career.debutMonths} />
           <Tally starts={career.starts} />
           <RiskGrid u={null} past={career.starts.map((x) => x.riskU)} />
-          {!career.done && last && (
+          {!career.done && latest && (
             <p className="ticker mono" aria-live="off">
-              #{last.n} {last.track} {last.distance}m · {last.finish ? ordinal(last.finish) : '—'}
-              {last.injury === 'minor' ? ' · injured, rested' : ''}
-              {last.masters ? ' · Masters' : ''}
+              #{latest.n} {latest.track} {latest.distance}m · {latest.finish ? ordinal(latest.finish) : '—'}
+              {latest.injury === 'minor' ? ' · injured, rested' : ''}
+              {latest.masters ? ' · Masters' : ''}
             </p>
           )}
           {!career.done && <button className="btn btn--ghost" onClick={finishFF}>Skip to the end</button>}

@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { siteAsset } from '../paths';
 import { ageText, ordinal, type Life } from '../sim/engine';
-import { BETSY, BETSY_FAMILY_FACTS, betsyAdoptedAgeMonths, betsyAgeAt, betsyLuck, betsyRescueText, betsyStarts } from '../sim/betsy';
+import { BETSY, BETSY_FAMILY_FACTS, betsyAdoptedAgeMonths, betsyAgeAt, betsyRescueText, betsyStarts } from '../sim/betsy';
 import { GAP_STAY_WEEKS, MASTERS_AGE_M } from '../sim/odds';
 import { summarise, type PastLife } from '../history';
 import { CareerStrip } from './Career';
-import { Kicker, Screen, pct, pron } from './common';
+import { LuckPanel } from './LuckPanel';
+import { Kicker, Screen, plural, pron } from './common';
 
 interface Event {
   age: number;
@@ -30,19 +31,19 @@ function yourEvents(l: Life): Event[] {
       return ev;
     }
     const why = l.career.end === 'injured' ? 'Retired injured' : l.career.end === 'aged-out' ? 'Turned 6: retired' : 'Retired';
-    ev.push({ age: l.career.retireMonths, text: `${why}. ${s.length} starts, ${wins} wins`, tone: l.career.end === 'injured' ? 'bad' : 'race' });
+    ev.push({ age: l.career.retireMonths, text: `${why}. ${plural(s.length, 'start')}, ${plural(wins, 'win')}`, tone: l.career.end === 'injured' ? 'bad' : 'race' });
   } else {
     ev.push({ age: 12, text: 'Education: chasing the lure' });
     ev.push({ age: l.leftRacingMonths, text: 'Never raced; left the kennel' });
   }
   const destText = { kept: 'Kept by an owner or trainer', private: 'Rehomed privately', gap: 'Into GAP', rescue: 'To a rescue group' } as const;
   if (l.breeding?.roll.hit) {
-    l.breeding.litters.forEach((x, i) => ev.push({ age: x.ageMonths, text: `Litter ${i + 1}: ${x.pups.length} pups`, tone: 'mum' }));
+    l.breeding.litters.forEach((x, i) => ev.push({ age: x.ageMonths, text: `Litter ${i + 1}: ${plural(x.pups.length, 'pup')}`, tone: 'mum' }));
     ev.push({ age: l.breeding.leavesAgeMonths, text: l.breeding.then === 'gap' ? 'Into GAP' : 'To a rescue group' });
   } else if (l.destination) {
     ev.push({ age: l.leftRacingMonths + 0.1, text: destText[l.destination], tone: l.destination === 'private' ? 'home' : undefined });
   }
-  if (l.care) ev.push({ age: l.endMonths, text: `Adopted after ${l.care.weeks} weeks in care. Home.`, tone: 'home' });
+  if (l.care) ev.push({ age: l.endMonths, text: `Adopted after ${plural(l.care.weeks, 'week')} in care. Home.`, tone: 'home' });
   else if (l.outcome === 'kept') ev.push({ age: l.endMonths + 0.2, text: `Stays where ${p.she} is`, tone: 'home' });
   return ev;
 }
@@ -129,7 +130,6 @@ function Population({ history }: { history: PastLife[] }) {
 
 export function Ending({ life, history, onReplay, onBetsy, onSources }: { life: Life; history: PastLife[]; onReplay: () => void; onBetsy: () => void; onSources: () => void }) {
   const p = pron(life.birth.sex);
-  const luck = useMemo(betsyLuck, []);
   const bev = useMemo(betsyEvents, []);
   const yev = useMemo(() => yourEvents(life), [life]);
   const died = life.outcome === 'died-at-track';
@@ -143,7 +143,7 @@ export function Ending({ life, history, onReplay, onBetsy, onSources }: { life: 
 
   return (
     <Screen label="Your life and Betsy's">
-      <Kicker>Your life · {life.raced ? `${life.career!.starts.length} starts` : 'never raced'}</Kicker>
+      <Kicker>Your life · {life.raced ? plural(life.career!.starts.length, 'start') : 'never raced'}</Kicker>
       <h1 className="title">{headline}</h1>
       {life.career && life.career.starts.length > 1 && (
         <CareerStrip starts={life.career.starts} debut={life.career.debutMonths} label={`${p.Her} career`} />
@@ -154,32 +154,11 @@ export function Ending({ life, history, onReplay, onBetsy, onSources }: { life: 
         <Timeline title="Betsy (Aston Tatum)" events={bev} highlight />
       </div>
 
-      <section className="luck" aria-label="Betsy's luck">
-        <Kicker>Betsy’s luck</Kicker>
-        <h2 className="title title--sm">The hurdles she cleared</h2>
-        <p className="muted">One after another. They aren’t independent, so we don’t multiply them into one number.</p>
-        <ol className="hurdles">
-          {luck.map((h, i) => (
-            <li key={h.id}>
-              <span className="hurdles__n mono">{i + 1}</span>
-              <div>
-                <strong>{h.title}</strong>
-                <div className="hurdles__bar"><span style={{ width: pct(h.chance, 1) }} /></div>
-                <span className="mono">{pct(h.chance, h.chance > 0.9 ? 1 : 0)}</span> <span className="muted">{h.text}</span>
-              </div>
-            </li>
-          ))}
-          <li>
-            <span className="hurdles__n mono">{luck.length + 1}</span>
-            <div>
-              <strong>Then {BETSY_FAMILY_FACTS.litters} litters, then rescue, then home</strong>
-              <span className="muted">
-                {' '}Six of her pups raced. In rescue she waited {betsyRescueText()} for a home: GAP’s average is about {GAP_STAY_WEEKS} weeks, and non-profit rescues often take longer (Greyt Greys Rescue: 3 weeks to 3 or 4 months).
-              </span>
-            </div>
-          </li>
-        </ol>
-      </section>
+      <LuckPanel />
+      <p className="muted">
+        Then {BETSY_FAMILY_FACTS.litters} litters, then rescue, then home. Six of her pups raced. In rescue she waited {betsyRescueText()} for a
+        home; GAP’s average is about {GAP_STAY_WEEKS} weeks.
+      </p>
 
       <section className="betsy" aria-label="Betsy today">
         <img src={siteAsset('img/roach.webp')} alt="Betsy asleep upside down on a cushion" loading="lazy" />

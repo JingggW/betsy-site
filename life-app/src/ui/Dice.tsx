@@ -46,6 +46,8 @@ export function RiskBar({ segments, u, onLanded, caption }: { segments: Segment[
     return () => cancelAnimationFrame(raf);
   }, [u]);
 
+  // Whole numbers unless they wouldn't add up to 100 (e.g. 23.3/18.4/20.1/38.2 -> 99); then one decimal.
+  const dp = Math.round(segments.reduce((t, s) => t + Math.round(s.p * 100), 0)) === 100 ? 0 : 1;
   let acc = 0;
   return (
     <figure className="riskbar">
@@ -55,7 +57,7 @@ export function RiskBar({ segments, u, onLanded, caption }: { segments: Segment[
           acc += s.p;
           return (
             <div key={s.label} className={`riskbar__seg tone-${s.tone}`} style={{ left: `${left * 100}%`, width: `${s.p * 100}%` }}>
-              <span>{(s.p * 100).toFixed(s.p < 0.1 ? 1 : 0)}%</span>
+              <span>{(s.p * 100).toFixed(dp)}%</span>
             </div>
           );
         })}
@@ -75,11 +77,22 @@ export function RiskBar({ segments, u, onLanded, caption }: { segments: Segment[
 
 const COLS = 40;
 const ROWS = 25;
-const injuryCells = Math.round((CATASTROPHIC_PER_START + INJURY_PER_START) * 1000);
+/** Tile 0 is the death tile (about 0.6 in 1,000); tiles 1..28 are the 28 injuries in 1,000; the rest are safe. */
+const injuryCells = Math.round(INJURY_PER_START * 1000);
+const SAFE_FROM = 1 + injuryCells;
+
+/** Map a draw onto the tile in the zone it actually fell in, so dots always agree with the outcome. */
+function tileFor(u: number): number {
+  const cat = CATASTROPHIC_PER_START;
+  const inj = INJURY_PER_START;
+  if (u < cat) return 0;
+  if (u < cat + inj) return 1 + Math.min(injuryCells - 1, Math.floor(((u - cat) / inj) * injuryCells));
+  return SAFE_FROM + Math.min(999 - SAFE_FROM, Math.floor(((u - cat - inj) / (1 - cat - inj)) * (1000 - SAFE_FROM)));
+}
 
 /**
  * The per-start risk die: 1,000 tiles, one per start. Amber tiles are a reported injury,
- * the red sliver is a death. Every start the dog has run leaves a dot where its die landed,
+ * the red tile is a death. Every start the dog has run leaves a dot where its die landed,
  * so the grid fills in over a career. `u` is this start's draw (animated); `past` the earlier ones.
  */
 export function RiskGrid({ u, past = [], onLanded }: { u: number | null; past?: number[]; onLanded?: () => void }) {
@@ -95,7 +108,7 @@ export function RiskGrid({ u, past = [], onLanded }: { u: number | null; past?: 
       setLit(null);
       return;
     }
-    const target = Math.min(999, Math.floor(u * 1000));
+    const target = tileFor(u);
     if (prefersReducedMotion()) {
       setLit(target);
       setSettled(true);
@@ -134,13 +147,8 @@ export function RiskGrid({ u, past = [], onLanded }: { u: number | null; past?: 
     const at = (i: number) => [(i % COLS) * cell, Math.floor(i / COLS) * cell] as const;
     for (let i = 0; i < 1000; i++) {
       const [x, y] = at(i);
-      g.fillStyle = i < injuryCells ? col('--warn') : col('--tile');
+      g.fillStyle = i === 0 ? col('--bad') : i < SAFE_FROM ? col('--warn') : col('--tile');
       g.fillRect(x + 0.6, y + 0.6, cell - 1.2, cell - 1.2);
-      if (i === 0) {
-        // Catastrophic: 0.6 of this one tile.
-        g.fillStyle = col('--bad');
-        g.fillRect(x + 0.6, y + 0.6, (cell - 1.2) * (CATASTROPHIC_PER_START * 1000), cell - 1.2);
-      }
     }
     const dot = (i: number, fill: string, r: number) => {
       const [x, y] = at(i);
@@ -150,7 +158,7 @@ export function RiskGrid({ u, past = [], onLanded }: { u: number | null; past?: 
       g.fill();
     };
     // Her earlier starts: one dot each, staying put.
-    for (const p of past) dot(Math.min(999, Math.floor(p * 1000)), col('--ink'), cell * 0.34);
+    for (const p of past) dot(tileFor(p), col('--ink'), cell * 0.34);
     if (lit !== null) {
       const [x, y] = at(lit);
       if (settled) {

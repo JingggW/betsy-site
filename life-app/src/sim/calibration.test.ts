@@ -40,19 +40,20 @@ describe('calibration over 20,000 seeded lives', () => {
     expect(b).toBeGreaterThan(0.11);
     expect(b).toBeLessThan(0.15);
   });
-  it('GAP stays average about 6 weeks; rescues run longer (3 weeks to 6 months)', () => {
+  it('GAP stays average about 6 weeks; rescues typically ~8 weeks, 2 weeks to 6 months', () => {
     const gap = lives.filter((l) => l.care?.via === 'gap').map((l) => l.care!.weeks);
     const res = lives.filter((l) => l.care?.via === 'rescue').map((l) => l.care!.weeks);
     const mean = gap.reduce((a, b) => a + b, 0) / gap.length;
     expect(mean).toBeGreaterThan(5.5);
     expect(mean).toBeLessThan(6.5);
-    expect(median(res)).toBeGreaterThanOrEqual(8);
-    expect(median(res)).toBeLessThanOrEqual(10);
-    expect(Math.min(...res)).toBeGreaterThanOrEqual(3);
+    expect(median(res)).toBeGreaterThanOrEqual(7);
+    expect(median(res)).toBeLessThanOrEqual(9);
+    expect(Math.min(...res)).toBeGreaterThanOrEqual(2);
     expect(Math.max(...res)).toBeLessThanOrEqual(26);
+    // A long tail: a few dogs wait 4 months or more, as Betsy did.
     const long = res.filter((w) => w >= 17).length / res.length;
-    expect(long).toBeGreaterThan(0.05);
-    expect(long).toBeLessThan(0.2);
+    expect(long).toBeGreaterThan(0.02);
+    expect(long).toBeLessThan(0.12);
   });
   it('every life ends somewhere sensible', () => {
     for (const l of lives) {

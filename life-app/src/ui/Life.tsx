@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ageText, DESTINATIONS, ordinal, type afterRacing, type Birth, type Start } from '../sim/engine';
 import {
-  BREED_IF_KEPT_FEMALE, DEST_GAP, DEST_RESCUE, GAP_STAY_WEEKS, RESCUE_FOSTER_HOMES, MAX_LITTERS, NOW_NSW_RACE_RELATED_DEATHS, NOW_NSW_TRACK_DEATHS_2425,
+  BREED_IF_KEPT_FEMALE, DEST_GAP, DEST_RESCUE, GAP_STAY_WEEKS, MAX_LITTERS, P_RACE, NOW_EUTH_AT_TRACK_FY1819, NOW_EUTH_AT_TRACK_FY2526,
 } from '../sim/odds';
 import { RiskBar, type Segment } from './Dice';
-import { Badge, COAT_FILL, Kicker, PupIcon, Screen, pct, pron } from './common';
+import { Badge, COAT_FILL, Kicker, PupIcon, Screen, pct, plural, pron } from './common';
 import { prefersReducedMotion } from './motion';
 import { betsyRescueText, modelStats } from '../sim/betsy';
 
@@ -25,9 +25,8 @@ export function Death({ birth, start, onNext }: { birth: Birth; start: Start; on
           catastrophic injury. Over a whole career those small numbers add up: in this game, about 1 in {Math.round(1 / modelStats().diedShareOfRacers)} racers.
         </p>
         <p className="muted">
-          Reported rates have fallen since: about {+(NOW_NSW_TRACK_DEATHS_2425 * 1000).toFixed(2)} deaths at the track per
-          1,000 starts in FY2024–25, and {+(NOW_NSW_RACE_RELATED_DEATHS * 1000).toFixed(2)} per 1,000 counting euthanasia within
-          90 days of a race. <Badge kind="unverified" />
+          It happens less often now: GWIC recorded {NOW_EUTH_AT_TRACK_FY1819} greyhounds euthanased at the racetrack in 2018/19, and{' '}
+          {NOW_EUTH_AT_TRACK_FY2526} in 2025/26. Fewer is not none.
         </p>
         <button className="btn btn--quiet" onClick={onNext}>Continue</button>
       </div>
@@ -136,7 +135,7 @@ export function Breeding({ birth, after, onNext }: { birth: Birth; after: After;
       {done && (
         <div className="reveal">
           <p className="big">
-            {total} pups in all. Each of them starts where you did: a 75% chance of racing.
+            {total} pups in all. Each of them starts where you did: a {pct(P_RACE)} chance of racing.
           </p>
           <p>
             Her last litter, at {ageText(b.litters[b.litters.length - 1].ageMonths)}, ends her breeding years. At {ageText(b.leavesAgeMonths)},{' '}
@@ -173,14 +172,12 @@ const waiting = (hers: string) => [
   'Another quiet week on the foster’s couch',
 ];
 
-/** One line per week in care. Long rescue stays include moves between foster homes. */
-function careLog(weeks: number, via: 'gap' | 'rescue', seed: number, hers: string): string[] {
+/** One line per week in care: things learned, and on long stays, the waiting. */
+function careLog(weeks: number, seed: number, hers: string): string[] {
   const WAITING = waiting(hers);
-  const moves = via === 'rescue' && weeks >= 8 ? new Set([Math.round(weeks / 3), Math.round((2 * weeks) / 3)]) : new Set<number>();
   let m = 0;
   let w = 0;
   return Array.from({ length: weeks }, (_, i) => {
-    if (moves.has(i + 1)) return 'Moved to a new foster home';
     if (m < MILESTONES.length && (i < 10 || i % 2 === 0)) return MILESTONES[(seed + 5 * m++) % MILESTONES.length];
     return WAITING[(seed + w++) % WAITING.length];
   });
@@ -191,7 +188,7 @@ export function Foster({ birth, after, onNext }: { birth: Birth; after: After; o
   const reduced = prefersReducedMotion();
   const [week, setWeek] = useState(reduced ? care.weeks : 0);
   const p = pron(birth.sex);
-  const log = careLog(care.weeks, care.via, birth.name.length, p.hers);
+  const log = careLog(care.weeks, birth.name.length, p.hers);
   const step = Math.max(250, Math.min(900, 9000 / care.weeks));
   useEffect(() => {
     if (reduced || week >= care.weeks) return;
@@ -210,12 +207,12 @@ export function Foster({ birth, after, onNext }: { birth: Birth; after: After; o
       </p>
       <div className="weeks" aria-label={`Week ${week} of ${care.weeks}`}>
         {Array.from({ length: care.weeks }, (_, i) => (
-          <span key={i} className={`weeks__cell${i < week ? ' is-done' : ''}${log[i] === 'Moved to a new foster home' ? ' is-move' : ''}`} />
+          <span key={i} className={`weeks__cell${i < week ? ' is-done' : ''}`} />
         ))}
       </div>
       <ul className="milestones">
         {log.slice(0, week).map((line, i) => (
-          <li key={i} className={line === 'Moved to a new foster home' ? 'is-move' : undefined}>
+          <li key={i}>
             <span className="mono muted">Week {i + 1}</span> {line}
           </li>
         ))}
@@ -227,15 +224,14 @@ export function Foster({ birth, after, onNext }: { birth: Birth; after: After; o
           {rescue ? (
             <>
               <p>
-                {care.weeks} weeks with the rescue{care.weeks >= 8 ? `, across ${RESCUE_FOSTER_HOMES} foster homes` : ''}. Non-profit rescues often
-                take longer than GAP’s average of about {GAP_STAY_WEEKS} weeks: Amazing Greys says most of its dogs spend at least 8 weeks in foster
-                care, and Greyt Greys Rescue says anywhere from 3 weeks to 3 or 4 months. <Badge kind="unverified" />
+                {plural(care.weeks, 'week')} with the rescue. GAP’s average is about {GAP_STAY_WEEKS} weeks. Non-profit rescues rarely publish an average:
+                one South Australian group says foster care lasts “approximately 6–8 weeks”, occasionally longer, and some dogs wait months.
               </p>
               <p className="muted">Betsy waited {betsyRescueText()}.</p>
             </>
           ) : (
             <p>
-              {care.weeks} weeks with GAP. The GAP average is about {GAP_STAY_WEEKS} weeks
+              {plural(care.weeks, 'week')} with GAP. The GAP average is about {GAP_STAY_WEEKS} weeks
               {vsAvg === 0 ? ', right on it.' : vsAvg < 0 ? `; ${p.she} was quicker.` : `; ${p.she} took a little longer.`}
             </p>
           )}

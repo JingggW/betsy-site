@@ -120,12 +120,12 @@ export function betsyLuck(): Hurdle[] {
   return [
     { id: 'track', title: 'Made it to the track', chance: O.P_RACE, text: `About ${Math.round(O.P_RACE * 100)}% of NSW pups go on to race.` },
     {
-      id: 'survive', title: `Came home from all ${starts.length} starts`, chance: surv,
-      text: `With each quarter’s catastrophic-injury rate, about 1 in ${Math.round(1 / (1 - surv))} dogs on her exact schedule would not have come home.`,
+      id: 'survive', title: `Didn’t die on the track in ${starts.length} starts`, chance: surv,
+      text: `At each quarter’s catastrophic-injury rate (0.5 to 1.1 per 1,000 starts), about 1 in ${Math.round(1 / (1 - surv))} dogs on her exact schedule would not have come home.`,
     },
     {
-      id: 'injury', title: 'At least one reported injury', chance: betsyAnyInjury(),
-      text: `Over ${starts.length} starts that was about ${Math.round(betsyAnyInjury() * 100)}% likely. She has a scar on her nose that may be from racing; we don’t know.`,
+      id: 'injury', title: `${starts.length} starts with no reported injury at all`, chance: 1 - betsyAnyInjury(),
+      text: `Only about ${Math.round((1 - betsyAnyInjury()) * 100)}%: (1 − ${O.INJURY_PER_START})^${starts.length}, at ${Math.round(O.INJURY_PER_START * 1000)} reported injuries per 1,000 starts. Most dogs racing that long are injured at least once. That isn’t ${Math.round(betsyAnyInjury() * 100)}% badly hurt: in those years ${Math.round(O.INJURY_MINOR_OR_MEDIUM_SHARE * 100)}% of reported injuries were minor or medium, needing 1 to 21 days off. Betsy has a scar on her nose that may be from racing; nobody knows.`,
     },
     {
       id: 'long', title: `Raced ${starts.length} times`, chance: shareRacersWithStarts(starts.length),

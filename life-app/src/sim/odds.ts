@@ -57,15 +57,29 @@ const GAP_HOW: Source = {
   url: 'https://www.gapnsw.com.au/news/2022-01-15/how-we-help-greyhounds-that-enter-our-program',
 };
 const GAP_FOSTER: Source = { name: 'GAP NSW: foster', url: 'https://www.gapnsw.com.au/foster' };
-// Supplied by the player (Nov 2026) from the groups' own pages. TODO: add links, then set verified: true.
-const AMAZING_GREYS: Source = { name: 'Amazing Greys (Facebook, link to be added)' };
-const GREYT_GREYS: Source = { name: 'Greyt Greys Rescue (link to be added)' };
+const BTG_FOSTER: Source = {
+  name: 'Bridging The Gap Greyhound Rehoming (SA): adoption and foster',
+  url: 'https://btg-greyhound-rehoming.squarespace.com/adoption-foster-options',
+};
+const DOG_LOVER_2022: Source = {
+  name: 'Australian Dog Lover, Sept 2022',
+  url: 'https://www.australiandoglover.com/2022/09/celebrating-golden-greyhound-foster.html',
+};
 const FAUNALYTICS: Source = { name: 'Faunalytics summary of NZ racing-career study', url: 'https://faunalytics.org/?p=48939' };
 const MODEL: Source = { name: 'Our model, calibrated to the figures above' };
-// Figures the player supplied in Nov 2026 from GWIC (NSW) and GRV (VIC) reporting.
-// TODO: add the primary report links, then set verified: true.
-const GWIC_RECENT: Source = { name: 'GWIC reporting, FY2024–25 to Q1 2026 (link to be added)' };
-const GRV_RECENT: Source = { name: 'GRV reporting, FY2025–26 (link to be added)' };
+// Recent figures, checked against the documents themselves (Dec 2026).
+const GWIC_LIFECYCLE_Q2_2026: Source = {
+  name: 'GWIC Greyhound Life Cycle Report, Apr–Jun 2026',
+  url: 'https://www.gwic.nsw.gov.au/sites/default/files/2026-08/Att.%20C%20Life%20Cycle%20Report%20Apr%20-%20Jun%202026%20Final.pdf',
+};
+const RSPCA_NSW_2026: Source = {
+  name: 'RSPCA NSW, 20 Oct 2026 (citing GWIC injury reports)',
+  url: 'https://www.rspcansw.org.au/news-and-updates/200m-in-government-funding-and-over-25000-injuries-rspca-nsw-calls-out-truth-behind-greyhound-racing-industry/',
+};
+const CPG_NOV_2026: Source = {
+  name: 'Coalition for the Protection of Greyhounds, 22 Nov 2026 (citing stewards’ reports)',
+  url: 'https://greyhoundcoalition.com/call-for-racing-suspension-at-unsafe-tracks-after-two-deaths-in-two-days/',
+};
 
 // ---------- Birth and rearing ----------
 export const PUPS_PER_YEAR = 3747;
@@ -128,25 +142,30 @@ export const MAX_LITTERS = 5;
 export const MONTHS_BETWEEN_LITTERS = 8;
 export const GAP_STAY_WEEKS = 6;
 export const GAP_FOSTER_FROM_WEEKS = 6;
-/** Non-profit rescue groups usually take longer than GAP. Model: median 9 weeks, 3 to 26. */
-export const RESCUE_MEDIAN_WEEKS = 9;
-export const RESCUE_SPREAD = 0.45; // log-scale spread: about 1 in 10 dogs waits 4 months or more
-export const RESCUE_MIN_WEEKS = 3;
+/** Non-profit rescues: about 2 to 8 weeks in foster care is typical, sometimes much longer. Model: median 8 weeks, 2 to 26. */
+export const RESCUE_MEDIAN_WEEKS = 8;
+export const RESCUE_SPREAD = 0.45; // log-scale spread: a long tail of dogs who wait months
+export const RESCUE_MIN_WEEKS = 2;
 export const RESCUE_MAX_WEEKS = 26;
-export const RESCUE_FOSTER_HOMES = 3;
 export const NON_RACER_LEAVES_AGE_MIN_M = 18;
 export const NON_RACER_LEAVES_AGE_SPAN_M = 12;
 
+/** In 2020–21 GWIC counted only injuries needing time off; 76% of those were minor or medium (1 to 21 days). */
+export const INJURY_MINOR_OR_MEDIUM_SHARE = 0.76;
+
 // ---------- Now (context only, not simulated) ----------
-export const NOW_NSW_TRACK_DEATHS_2425 = 0.00015;
-export const NOW_NSW_TRACK_DEATHS_2026Q1 = 0.00004;
-export const NOW_NSW_RACE_RELATED_DEATHS = 0.00052;
-export const NOW_VIC_TRACK_DEATHS = 0.000375;
-export const NOW_VIC_RACE_RELATED_DEATHS = 0.000875;
-export const NOW_NSW_ANNUAL_DEATH_RATE = 0.075;
-export const NOW_VIC_ANNUAL_DEATH_RATE = 0.065;
-export const NOW_VIC_EUTHANASIA_SHARE = 0.672;
-export const NOW_NSW_EUTHANASIA_SHARE = 0.675;
+/** GWIC Life Cycle Report Apr–Jun 2026, Table 3. */
+export const NOW_EUTH_NOTIFICATIONS_Q2_2026 = 114;
+export const NOW_EUTH_AT_RACE_INJURY_Q2_2026 = 3;
+export const NOW_EUTH_OFF_TRACK_INJURY_Q2_2026 = 33;
+/** Same report, Table 4: euthanasia at the racetrack by financial year. */
+export const NOW_EUTH_AT_TRACK_FY1819 = 97;
+export const NOW_EUTH_AT_TRACK_FY2526 = 8;
+/** RSPCA NSW, citing GWIC quarterly injury reports. */
+export const NOW_INJURIES_2018_TO_JUN_2026 = 25892;
+export const NOW_Q2_2026_DIED_AT_TRACK = 5;
+export const NOW_Q2_2026_DIED_OF_TRACK_INJURY = 3;
+export const NOW_Q2_2026_INJURIES = 853;
 
 const per1000 = (p: number) => `${+(p * 1000).toFixed(2)} per 1,000 starts`;
 const pct = (p: number) => `${+(p * 100).toFixed(1)}%`;
@@ -229,47 +248,41 @@ export const ODDS: Odd[] = [
     display: `about ${GAP_STAY_WEEKS} weeks on average`, sources: [GAP_HOW, GAP_FOSTER], isEstimate: false, verified: true,
   },
   {
-    id: 'rescue-stay', group: 'after', label: 'Time in a non-profit rescue before adoption', value: RESCUE_MEDIAN_WEEKS,
-    display: 'Amazing Greys: most dogs spend at least 8 weeks in foster care. Greyt Greys Rescue: as little as 3 weeks to 3 or 4 months',
-    sources: [AMAZING_GREYS, GREYT_GREYS], isEstimate: false, verified: false,
-    note: `Amazing Greys says dogs are now waiting up to three times longer than in earlier years, moving between about ${RESCUE_FOSTER_HOMES} foster homes. Both groups are in Victoria.`,
+    id: 'rescue-stay', group: 'after', label: 'Time in foster care at a non-profit rescue', value: RESCUE_MEDIAN_WEEKS,
+    display: 'Bridging The Gap (SA): “approximately 6–8 weeks”, occasionally longer. A 2022 article on Victorian rescues: “about two to eight weeks, which, of course, can vary”',
+    sources: [BTG_FOSTER, DOG_LOVER_2022], isEstimate: false, verified: true,
+    note: 'Most rescues don’t publish an average. Betsy waited about 4 to 5 months.',
   },
   {
     id: 'rescue-model', group: 'model', label: 'How long the game keeps a dog in a rescue', value: RESCUE_MEDIAN_WEEKS,
-    display: `typically ${RESCUE_MEDIAN_WEEKS} weeks, from ${RESCUE_MIN_WEEKS} weeks up to about 6 months`, sources: [MODEL, AMAZING_GREYS, GREYT_GREYS],
-    isEstimate: true, verified: true, note: 'Shaped to match the ranges the rescue groups describe.',
+    display: `typically ${RESCUE_MEDIAN_WEEKS} weeks, from ${RESCUE_MIN_WEEKS} weeks up to about 6 months`, sources: [MODEL, BTG_FOSTER, DOG_LOVER_2022],
+    isEstimate: true, verified: true, note: 'Shaped to match the ranges above, with a long tail for dogs who wait much longer.',
   },
   {
-    id: 'now-nsw-track', group: 'now', label: 'NSW deaths at the track, per start, now', value: NOW_NSW_TRACK_DEATHS_2425,
-    display: `${per1000(NOW_NSW_TRACK_DEATHS_2425)} (FY2024–25); ${per1000(NOW_NSW_TRACK_DEATHS_2026Q1)} (late 2025 to Q1 2026)`,
-    sources: [GWIC_RECENT], isEstimate: false, verified: false,
+    id: 'injury-severity', group: 'racing', label: 'How serious those injuries were (2020–21)', value: INJURY_MINOR_OR_MEDIUM_SHARE,
+    display: `${pct(INJURY_MINOR_OR_MEDIUM_SHARE)} minor or medium, needing 1 to 21 days off`, sources: [GWIC_Q1_2021], isEstimate: false, verified: true,
+    note: 'At the time GWIC counted only injuries that needed time off. Since 2022 its totals also include injuries needing none.',
   },
   {
-    id: 'now-nsw-related', group: 'now', label: 'NSW race-related deaths, per start, now', value: NOW_NSW_RACE_RELATED_DEATHS,
-    display: `${per1000(NOW_NSW_RACE_RELATED_DEATHS)} (54 dogs, including euthanasia within 90 days of a race)`,
-    sources: [GWIC_RECENT], isEstimate: false, verified: false,
+    id: 'now-euth', group: 'now', label: 'Euthanasia notifications in NSW, Apr–Jun 2026', value: NOW_EUTH_NOTIFICATIONS_Q2_2026,
+    display: `${NOW_EUTH_NOTIFICATIONS_Q2_2026} in the quarter. ${NOW_EUTH_AT_RACE_INJURY_Q2_2026} at a race meeting because of injury; ${NOW_EUTH_OFF_TRACK_INJURY_Q2_2026} (28%) away from the track because of injury, certified by a vet`,
+    sources: [GWIC_LIFECYCLE_Q2_2026], isEstimate: false, verified: true,
+    note: 'The report doesn’t say how the off-track injuries happened.',
   },
   {
-    id: 'now-vic-track', group: 'now', label: 'Victoria deaths at the track, per start, now', value: NOW_VIC_TRACK_DEATHS,
-    display: 'about 0.35 to 0.40 per 1,000 starts (38 dogs in FY2025–26, over about 100,000 starts)',
-    sources: [GRV_RECENT], isEstimate: true, verified: false, note: 'The starts total is approximate.',
+    id: 'now-euth-trend', group: 'now', label: 'Euthanasia at the racetrack, NSW, per financial year', value: NOW_EUTH_AT_TRACK_FY2526,
+    display: `${NOW_EUTH_AT_TRACK_FY1819} in 2018/19, ${NOW_EUTH_AT_TRACK_FY2526} in 2025/26`, sources: [GWIC_LIFECYCLE_Q2_2026], isEstimate: false, verified: true,
   },
   {
-    id: 'now-vic-related', group: 'now', label: 'Victoria race-related deaths, per start, now', value: NOW_VIC_RACE_RELATED_DEATHS,
-    display: 'about 0.85 to 0.90 per 1,000 starts (90 dogs, including deaths within 7 days of a race)',
-    sources: [GRV_RECENT], isEstimate: true, verified: false,
+    id: 'now-injuries', group: 'now', label: 'Race injury incidents recorded in NSW', value: NOW_INJURIES_2018_TO_JUN_2026,
+    display: `${NOW_INJURIES_2018_TO_JUN_2026.toLocaleString('en-AU')} from Jan 2018 to Jun 2026, more than 8 a day. In Apr–Jun 2026 alone: ${NOW_Q2_2026_INJURIES} injury incidents, ${NOW_Q2_2026_DIED_AT_TRACK} greyhounds died at racetracks and ${NOW_Q2_2026_DIED_OF_TRACK_INJURY} more died of injuries sustained there`,
+    sources: [RSPCA_NSW_2026], isEstimate: false, verified: true,
+    note: 'Totals from GWIC’s quarterly injury reports, as summed by RSPCA NSW.',
   },
   {
-    id: 'now-annual', group: 'now', label: 'Registered greyhounds who die in a year, all ages', value: NOW_NSW_ANNUAL_DEATH_RATE,
-    display: 'NSW about 7 to 8% (1,020 deaths, FY2025–26); Victoria about 6 to 7% (610 deaths)',
-    sources: [GWIC_RECENT, GRV_RECENT], isEstimate: true, verified: false,
-    note: 'Rates divide deaths by an estimated registered population (NSW 13,000 to 14,000; Victoria 9,000 to 10,000).',
-  },
-  {
-    id: 'now-euth', group: 'now', label: 'Of those deaths, the share that were euthanasia', value: NOW_VIC_EUTHANASIA_SHARE,
-    display: 'Victoria 67.2% (410 of 610; injury was the reason for 34.3% of all deaths); NSW about 65 to 70%',
-    sources: [GRV_RECENT, GWIC_RECENT], isEstimate: false, verified: false,
-    note: 'Reasons include injury, failed behaviour assessments and retirement without a home.',
+    id: 'now-nov-2026', group: 'now', label: 'Two deaths in two days, November 2026', value: 2,
+    display: 'Tralee Bubba (Gunnedah, 12 Nov): fractures to the radius, ulna, carpus and metatarsals. Hara’s Frankie (Casino, 13 Nov): compound comminuted foreleg fracture. Both euthanased by the on-track vet',
+    sources: [CPG_NOV_2026], isEstimate: false, verified: true,
   },
 ];
 
