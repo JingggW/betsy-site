@@ -2,7 +2,9 @@ import { useCallback, useRef, useState } from 'react';
 import { SITE_HOME_URL } from './paths';
 import { afterRacing, Career, nonRacerLeavesAge, rollBirth, rollRearing, type Birth as BirthT, type Life } from './sim/engine';
 import { makeRng, randomSeed, type Rng } from './sim/rng';
-import { PUPS_PER_YEAR } from './sim/odds';
+import { ODDS, PUPS_PER_YEAR } from './sim/odds';
+
+const PUPS_SOURCE = ODDS.find((o) => o.id === 'pups')!.sources[0];
 import { loadHistory, saveLife, summarise, type PastLife } from './history';
 import { Birth } from './ui/Birth';
 import { Rearing } from './ui/Rearing';
@@ -49,10 +51,10 @@ function Landing({ history, onStart, onBetsy, onSources }: { history: PastLife[]
     <Screen label="Start">
       <div className="landing">
         <p className="kicker">New South Wales · one life</p>
-        <h1 className="landing__hook">
+        <h2 className="landing__hook">
           About {(Math.round(PUPS_PER_YEAR / 100) * 100).toLocaleString('en-AU')} greyhound
-          pups are born in NSW each year.
-        </h1>
+          pups were born in NSW in 2018/19.
+        </h2>
         <p className="landing__you">You are one of them.</p>
         <div className="landing__actions">
           <button className="btn btn--big" onClick={onStart}>Be born</button>
@@ -64,6 +66,7 @@ function Landing({ history, onStart, onBetsy, onSources }: { history: PastLife[]
           </p>
         )}
         <p className="landing__foot">
+          Pup count: <a href={PUPS_SOURCE.url} target="_blank" rel="noopener">{PUPS_SOURCE.name}</a>.
           Every chance in this game is a real NSW industry figure; estimates are marked.{' '}
           <button className="linkbtn" onClick={onSources}>Where the odds come from</button>
         </p>

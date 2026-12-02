@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { siteAsset } from '../paths';
 import { ageText, ordinal, type Life } from '../sim/engine';
 import { BETSY, BETSY_FAMILY_FACTS, betsyAdoptedAgeMonths, betsyAgeAt, betsyRescueText, betsyStarts } from '../sim/betsy';
@@ -128,6 +128,51 @@ function Population({ history }: { history: PastLife[] }) {
   );
 }
 
+
+const SHARE_URL = 'https://betsy-site.pages.dev/life/';
+
+/** One plain line about this life, for sharing. */
+export function resultLine(l: Life): string {
+  const n = l.birth.name;
+  if (l.outcome === 'died-at-track') {
+    const last = l.career!.starts[l.career!.starts.length - 1];
+    return `My greyhound pup ${n} died at ${last.track} at ${ageText(l.endMonths)}, on start ${last.n}.`;
+  }
+  const raced = l.career
+    ? `raced ${plural(l.career.starts.length, 'time')}, retired at ${ageText(l.leftRacingMonths)}`
+    : 'never raced';
+  const end =
+    l.outcome === 'adopted'
+      ? `was adopted after ${plural(l.care!.weeks, 'week')} in care`
+      : l.outcome === 'private'
+        ? 'went to a family'
+        : 'stayed in the industry';
+  const mum = l.breeding?.roll.hit ? `, had ${plural(l.breeding.litters.length, 'litter')}` : '';
+  return `My greyhound pup ${n} ${raced}${mum} and ${end}.`;
+}
+
+function Share({ life }: { life: Life }) {
+  const [copied, setCopied] = useState(false);
+  const line = resultLine(life);
+  const text = `${line} One Greyhound Life, on real NSW racing odds:`;
+  const share = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'One Greyhound Life', text, url: SHARE_URL }); return; } catch { /* cancelled: fall through to copy */ }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${SHARE_URL}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch { /* clipboard blocked: the line stays on screen to copy by hand */ }
+  };
+  return (
+    <section className="share" aria-label="Share this life">
+      <p className="share__line">{line}</p>
+      <button className="btn btn--ghost" onClick={share}>{copied ? 'Copied ✓' : 'Share this life'}</button>
+    </section>
+  );
+}
+
 export function Ending({ life, history, onReplay, onBetsy, onSources }: { life: Life; history: PastLife[]; onReplay: () => void; onBetsy: () => void; onSources: () => void }) {
   const p = pron(life.birth.sex);
   const bev = useMemo(betsyEvents, []);
@@ -148,6 +193,8 @@ export function Ending({ life, history, onReplay, onBetsy, onSources }: { life: 
       {life.career && life.career.starts.length > 1 && (
         <CareerStrip starts={life.career.starts} debut={life.career.debutMonths} label={`${p.Her} career`} />
       )}
+
+      <Share life={life} />
 
       <div className="vs">
         <Timeline title="You" events={yev} />
