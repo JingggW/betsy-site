@@ -2,7 +2,8 @@
 //
 // checked        date of the last full research pass (shown on the page)
 // sources        id -> { t: title, u: url, last_verified }
-// places[]       id, name, where, lon, lat, views ('town' | 'near' | 'far'), line (map route style),
+// faq[]          q, a (plain text, only facts already sourced on this page), src[] (source ids)
+// places[]       id, name, title (plain "place + how" subtitle for headings/search), where, lon, lat, views ('town' | 'near' | 'far'), line (map route style),
 //                lab [dx, dy, anchor] label offset, blurb, opts[], yes[], no[], tip, src[] (source ids),
 //                last_verified
 // opts[]         mode ('drive' | 'train' | 'ferry' | 'fly'), what, hrs (one way, rough),
@@ -179,10 +180,53 @@ window.BETSY_TRAVEL = {
       "last_verified": "2026-11-22"
     }
   },
+  "faq": [
+    {
+      "q": "Can dogs go on the Spirit of Tasmania?",
+      "a": "Yes. Book one of the pet-friendly cabins: the dog sails free and you pay for the whole cabin, from $275 one way. There are only 18 per ship, so book early. Tasmania also needs the dog wormed before you land (see below).",
+      "src": [
+        "sotRules"
+      ]
+    },
+    {
+      "q": "Can I take my dog on Melbourne trains and V/Line?",
+      "a": "Metro trains: yes, any size, on a lead and muzzled, off-peak. V/Line trains: small dogs only, in a box you can carry in one hand. V/Line coaches take no pets.",
+      "src": [
+        "ptv",
+        "vline"
+      ]
+    },
+    {
+      "q": "Can dogs fly in the cabin in Australia?",
+      "a": "Only small ones. Virgin Australia’s Pets in Cabin takes dogs up to 8 kg including the carrier, for $149 one way on routes such as Melbourne to Adelaide, the Gold Coast and Cairns. Book by phone at least 72 hours ahead. Bigger dogs fly in the hold through a pet-transport company: Melbourne to Adelaide is about $450–$800.",
+      "src": [
+        "virgin",
+        "dogmovers"
+      ]
+    },
+    {
+      "q": "Are dogs allowed in Victorian national parks?",
+      "a": "Mostly no, and many famous sights sit inside one: the Twelve Apostles and Loch Ard Gorge (Port Campbell National Park), and most Otway waterfalls. A few leashed walks in the Otways are allowed, such as Lake Elizabeth and St George River near Lorne. Beauchamp Falls in Otway Forest Park (on lead) and Macedon Regional Park also take dogs.",
+      "src": [
+        "gor",
+        "lorne",
+        "tnGetaway"
+      ]
+    },
+    {
+      "q": "What does Tasmania require before a dog arrives?",
+      "a": "Worm the dog with praziquantel within 14 days before you land, and keep the proof. Once there, dogs can’t go into Tasmania’s national parks, including Cradle Mountain and Freycinet.",
+      "src": [
+        "biosec",
+        "pwsDogs"
+      ]
+    }
+  ],
   "places": [
     {
       "id": "mumsfriend",
       "name": "Mum’s only friend’s home",
+      "title": "Visiting friends around Melbourne with a dog, by car or Uber Pet",
       "where": "address: classified",
       "lon": 144.96,
       "lat": -37.54,
@@ -230,6 +274,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "altona",
       "name": "Altona Dog Beach",
+      "title": "Altona Dog Beach by Metro train, car or Uber Pet",
       "where": "Melbourne · west",
       "lon": 144.83,
       "lat": -37.87,
@@ -287,6 +332,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "dandenongs",
       "name": "Dandenong Ranges",
+      "title": "Dandenong Ranges with a dog, by Metro train or car",
       "where": "Melbourne · east",
       "lon": 145.35,
       "lat": -37.91,
@@ -332,6 +378,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "macedon",
       "name": "Macedon Ranges",
+      "title": "Macedon Ranges with a dog, by car or V/Line",
       "where": "Victoria · north-west",
       "lon": 144.57,
       "lat": -37.42,
@@ -378,6 +425,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "castlemaine",
       "name": "Castlemaine",
+      "title": "Castlemaine with a dog, by car or V/Line",
       "where": "Victoria · goldfields",
       "lon": 144.22,
       "lat": -37.06,
@@ -424,6 +472,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "geelong",
       "name": "Geelong & Bellarine",
+      "title": "Geelong and the Bellarine with a dog, by car or V/Line",
       "where": "Victoria · south-west",
       "lon": 144.36,
       "lat": -38.15,
@@ -471,6 +520,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "french",
       "name": "French Island",
+      "title": "French Island with a dog on the Western Port ferry",
       "where": "Western Port",
       "lon": 145.35,
       "lat": -38.35,
@@ -509,6 +559,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "mornington",
       "name": "Mornington Peninsula",
+      "title": "Mornington Peninsula with a dog, by car or the Searoad ferry",
       "where": "Victoria · Port Phillip",
       "lon": 144.75,
       "lat": -38.36,
@@ -557,6 +608,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "phillip",
       "name": "Phillip Island",
+      "title": "Phillip Island with a dog, by car",
       "where": "Victoria · Bass Coast",
       "lon": 145.24,
       "lat": -38.48,
@@ -601,6 +653,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "gor",
       "name": "Great Ocean Road",
+      "title": "Great Ocean Road with a dog (Lorne, Apollo Bay), by car",
       "where": "Victoria · Surf Coast to Otways",
       "lon": 143.97,
       "lat": -38.54,
@@ -645,6 +698,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "tasmania",
       "name": "Tasmania",
+      "title": "Tasmania with a dog on the Spirit of Tasmania or a pet flight",
       "where": "Overnight from Geelong",
       "lon": 146.36,
       "lat": -41.18,
@@ -702,6 +756,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "kingisland",
       "name": "King & Flinders Islands",
+      "title": "King Island and Flinders Island with a dog on Sharp Airlines",
       "where": "Bass Strait · by small plane",
       "lon": 143.93,
       "lat": -39.88,
@@ -741,6 +796,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "adelaide",
       "name": "Adelaide",
+      "title": "Adelaide with a dog, by car or plane",
       "where": "South Australia",
       "lon": 138.6,
       "lat": -34.93,
@@ -796,6 +852,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "kangaroo",
       "name": "Kangaroo Island",
+      "title": "Kangaroo Island with a dog on the SeaLink ferry",
       "where": "South Australia · via Cape Jervis",
       "lon": 137.3,
       "lat": -35.82,
@@ -836,6 +893,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "sydney",
       "name": "Sydney",
+      "title": "Sydney with a dog, by car or pet-transport flight",
       "where": "New South Wales",
       "lon": 151.2,
       "lat": -33.87,
@@ -882,6 +940,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "goldcoast",
       "name": "Gold & Sunshine Coasts",
+      "title": "Gold Coast and Sunshine Coast with a dog, by plane or car",
       "where": "Queensland",
       "lon": 153.3,
       "lat": -27.6,
@@ -937,6 +996,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "magnetic",
       "name": "Magnetic Island",
+      "title": "Magnetic Island with a dog: pet flight to Townsville, then ferry",
       "where": "Queensland · off Townsville",
       "lon": 146.83,
       "lat": -19.15,
@@ -978,6 +1038,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "cairns",
       "name": "Cairns",
+      "title": "Cairns with a small dog in the Virgin cabin",
       "where": "Far North Queensland",
       "lon": 145.77,
       "lat": -16.92,
@@ -1017,6 +1078,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "perth",
       "name": "Perth",
+      "title": "Perth with a dog: drive the Nullarbor or pet-transport flight",
       "where": "Western Australia",
       "lon": 115.86,
       "lat": -31.95,
@@ -1064,6 +1126,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "darwin",
       "name": "Darwin",
+      "title": "Darwin with a dog by pet-transport flight",
       "where": "Northern Territory",
       "lon": 130.84,
       "lat": -12.46,
@@ -1102,6 +1165,7 @@ window.BETSY_TRAVEL = {
     {
       "id": "nz",
       "name": "New Zealand",
+      "title": "New Zealand with a dog: pet-transport cargo flight",
       "where": "Overseas · no quarantine",
       "lon": 174.78,
       "lat": -41.29,
