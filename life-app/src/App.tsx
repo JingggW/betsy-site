@@ -116,9 +116,9 @@ export function App() {
         <header className="topbar">
           <a className="topbar__brand" href={SITE_HOME_URL}>Betsy</a>
           <nav className="topbar__links" aria-label="Main">
-            <a href={`${SITE_HOME_URL}naps.html`}>Naps</a>
-            <a href={`${SITE_HOME_URL}wardrobe.html`}>Wardrobe</a>
-            <a href={`${SITE_HOME_URL}travel.html`}>Travel</a>
+            <a href={`${SITE_HOME_URL}naps`}>Naps</a>
+            <a href={`${SITE_HOME_URL}wardrobe`}>Wardrobe</a>
+            <a href={`${SITE_HOME_URL}travel`}>Travel</a>
             <a href={import.meta.env.BASE_URL} aria-current="page">Life</a>
           </nav>
         </header>

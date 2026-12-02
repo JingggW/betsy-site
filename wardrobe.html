@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,20 +18,22 @@
 <meta name="twitter:image" content="https://betsy-site.pages.dev/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://betsy-site.pages.dev/wardrobe">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23B03F69'%3E%3Cellipse cx='12' cy='16' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='10' rx='2.1' ry='2.7'/%3E%3Cellipse cx='9.5' cy='6.5' rx='2.1' ry='2.8'/%3E%3Cellipse cx='14.5' cy='6.5' rx='2.1' ry='2.8'/%3E%3Cellipse cx='18.5' cy='10' rx='2.1' ry='2.7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
 <nav class="nav" aria-label="Main">
-  <a class="nav__brand" href="index.html">Betsy</a>
+  <a class="nav__brand" href="/">Betsy</a>
   <div class="nav__links">
-    <a href="naps.html">Naps</a>
-    <a href="wardrobe.html" aria-current="page">Wardrobe</a>
-    <a href="travel.html">Travel</a>
-    <a href="life/">Life</a>
+    <a href="/naps">Naps</a>
+    <a href="/wardrobe" aria-current="page">Wardrobe</a>
+    <a href="/travel">Travel</a>
+    <a href="/life/">Life</a>
   </div>
 </nav>
 
@@ -65,7 +67,7 @@
   <div class="divider"><span>signature accessory</span></div>
 
   <section class="accessory" aria-label="Signature accessory">
-    <img src="assets/img/coat-collar.webp" alt="Close-up of Betsy asleep wearing her blue polka-dot collar" loading="lazy">
+    <img src="/assets/img/coat-collar.webp" alt="Close-up of Betsy asleep wearing her blue polka-dot collar" loading="lazy">
     <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
       <h2>The Polka-Dot Collar</h2>
       <p class="hand">worn with every single look. goes with lilac, goes with pink, goes with naps.</p>
@@ -76,8 +78,8 @@
   <footer class="page-foot">
     <p class="hand">all coats tested on the couch. most end up half off.</p>
     <div class="foot-links">
-      <a href="index.html">← home</a>
-      <a href="travel.html">travel →</a>
+      <a href="/">← home</a>
+      <a href="/travel">travel →</a>
     </div>
   </footer>
 </main>
@@ -113,7 +115,7 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   // preload every photo so switching is instant
-  LOOKS.forEach(function (l) { [l.img, l.after].forEach(function (f) { if (f) { var i = new Image(); i.src = 'assets/img/' + f; } }); });
+  LOOKS.forEach(function (l) { [l.img, l.after].forEach(function (f) { if (f) { var i = new Image(); i.src = '/assets/img/' + f; } }); });
 
   var sw = document.getElementById('swatches');
   sw.innerHTML = LOOKS.map(function (l, i) {
@@ -123,7 +125,7 @@
   function render() {
     var L = LOOKS[idx], end = after && !!L.after;
     document.getElementById('photo').innerHTML =
-      '<img class="zoomin" src="assets/img/' + (end ? L.after : L.img) + '" alt="' + (end ? L.afterAlt : L.alt) + '">' +
+      '<img class="zoomin" src="/assets/img/' + (end ? L.after : L.img) + '" alt="' + (end ? L.afterAlt : L.alt) + '">' +
       '<span class="look-no">LOOK ' + pad(idx + 1) + ' / ' + pad(LOOKS.length) + '</span>' +
       (end ? '<span class="ends-tag">how it ends</span>' : '');
     var tabs = document.getElementById('tabs');
