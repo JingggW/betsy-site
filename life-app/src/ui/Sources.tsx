@@ -43,9 +43,9 @@ export function Sources({ open, onClose }: { open: boolean; onClose: () => void 
           </section>
         ))}
         <section>
-          <h3>Betsy’s races</h3>
+          <h3>Betsy’s record</h3>
           <p>
-            Race-by-race data for Aston Tatum, her litter and her pedigree:{' '}
+            Dates of Aston Tatum’s races, her litter and her pedigree:{' '}
             <a href={BETSY.source} target="_blank" rel="noopener">The Greyhound Recorder</a>. Statistics: GWIC, GRNSW and GAP NSW.
           </p>
         </section>

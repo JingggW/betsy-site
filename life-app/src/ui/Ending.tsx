@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { siteAsset } from '../paths';
-import { ageText, ordinal, type Life } from '../sim/engine';
+import { ageText, type Life } from '../sim/engine';
 import { BETSY, BETSY_FAMILY_FACTS, betsyAdoptedAgeMonths, betsyAgeAt, betsyRescueText, betsyStarts } from '../sim/betsy';
 import { GAP_STAY_WEEKS, MASTERS_AGE_M } from '../sim/odds';
 import { summarise, type PastLife } from '../history';
@@ -54,21 +54,16 @@ function betsyEvents(): Event[] {
   const starts = betsyStarts();
   const first = starts[0];
   const last = starts[starts.length - 1];
-  const g3heat = starts.find((r) => r.date === '2020-11-20');
-  const g3 = starts.find((r) => r.date === '2020-11-27');
-  const sister = starts.find((r) => r.date === '2020-04-27');
   const littersBy = new Map<string, string>();
   BETSY.progeny.dogs.forEach((d) => littersBy.set(d.whelped, d.other_parent));
   const litters = [...littersBy.entries()].sort();
   const ev: Event[] = [
     { age: 0, text: `Born ${fmtDate(BETSY.whelped)}, one of a litter of ${BETSY.litter.length}` },
-    { age: betsyAgeAt(first.date), text: `First race, ${first.track.split(' (')[0]}: won`, tone: 'race' },
+    { age: betsyAgeAt(first.date), text: 'First race, in New South Wales', tone: 'race' },
   ];
-  if (sister) ev.push({ age: betsyAgeAt(sister.date), text: `Ran ${ordinal(sister.finish)} behind her sister Aston Maeve at Maitland`, tone: 'race' });
-  if (g3 && g3heat) ev.push({ age: betsyAgeAt(g3.date), text: `Group 3 final at Casino (${ordinal(g3.finish)}), a week after winning her heat`, tone: 'race' });
   ev.push({
     age: betsyAgeAt(last.date),
-    text: `Last race. ${BETSY.summary.starts} starts, ${BETSY.summary.wins} wins`,
+    text: `Last race, after ${BETSY.summary.starts} starts`,
     tone: 'race',
   });
   litters.forEach(([d, sire], i) =>

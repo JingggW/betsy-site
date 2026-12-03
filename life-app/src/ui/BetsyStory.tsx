@@ -2,36 +2,28 @@
 // Rolls land where her life actually went; races finish where she actually finished.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  BETSY, BETSY_FAMILY_FACTS, betsyAgeAt, betsyAnyInjury, betsyRescueText, betsyStarts, progenyWinRate, quarterOf, type BetsyRace,
+  BETSY, BETSY_FAMILY_FACTS, betsyAgeAt, betsyAnyInjury, betsyRescueText, betsyStarts, quarterOf, type BetsyRace,
 } from '../sim/betsy';
 import {
   BREED_IF_KEPT_FEMALE, CATASTROPHIC_BY_QUARTER, CATASTROPHIC_PER_START, GAP_STAY_WEEKS, INJURY_BY_QUARTER, INJURY_PER_START, P_RACE,
 } from '../sim/odds';
-import { ageText, DESTINATIONS, ordinal, type Start } from '../sim/engine';
+import { ageText, DESTINATIONS } from '../sim/engine';
 import { makeRng } from '../sim/rng';
 import { SITE_HOME_URL, siteAsset } from '../paths';
 import { RiskBar } from './Dice';
-import { CareerStrip, MiniRace } from './Career';
 import { LuckPanel } from './LuckPanel';
 import { Badge, COAT_FILL, Kicker, PupIcon, Screen, pct } from './common';
 import { prefersReducedMotion } from './motion';
 
 const fmt = (n: number) => n.toLocaleString('en-AU');
 const DAY = 864e5;
-const TRACK_NAMES: Record<string, string> = { GAR: 'The Gardens', MAT: 'Maitland', WAU: 'Wauchope', CAS: 'Casino', TAR: 'Taree', GOS: 'Gosford' };
-const trackName = (r: BetsyRace) => TRACK_NAMES[r.track_code] ?? r.track.split(' (')[0];
 const dateText = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const monthText = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const OTHER_COATS = ['#6b4a2b', '#c99a62', '#1d1d1f', '#6f7b86', '#b0673a', '#55606a'];
-const MANUAL_RACES = 3;
 
-/** Real moments in her record worth stopping for during fast-forward. */
+/** The few moments worth stopping for during fast-forward. No results, on purpose. */
 function noteFor(r: BetsyRace, i: number, all: BetsyRace[]): string | null {
-  if (i === 0) return `First race, at ${ageText(betsyAgeAt(r.date))} old. She won.`;
-  if (r.date === '2020-04-27') return `Raced her sister ${r.winner_or_second}. Her sister won; Betsy came ${ordinal(r.finish)}.`;
-  if (r.date === '2020-10-05') return `Her best 400m ever: ${r.time_s}s at Maitland.`;
-  if (r.date === '2020-11-20') return 'Won her heat at Casino. Next week: a Group 3 final.';
-  if (r.date === '2020-11-27') return `The Group 3 final at Casino. She ran ${ordinal(r.finish)}.`;
+  if (i === 0) return `First race, at ${ageText(betsyAgeAt(r.date))} old.`;
   const prev = all[i - 1];
   if (prev && Date.parse(r.date) - Date.parse(prev.date) > 60 * DAY) {
     return `Back after ${Math.round((Date.parse(r.date) - Date.parse(prev.date)) / (30.44 * DAY))} months off. Her record doesn’t say why.`;
@@ -40,67 +32,27 @@ function noteFor(r: BetsyRace, i: number, all: BetsyRace[]): string | null {
   return null;
 }
 
-function toStart(r: BetsyRace, i: number): Start {
-  return {
-    n: i + 1, ageMonths: betsyAgeAt(r.date), finish: r.finish, injury: 'none', riskU: 0.5, layoffDays: 0,
-    masters: false, track: trackName(r), distance: r.distance_m,
-  };
+/** One dot per race, placed by date only. Gaps show; results don't. */
+function RaceDots({ races, shown }: { races: BetsyRace[]; shown: number }) {
+  const W = 320, H = 54, L = 10, R = 10;
+  const t0 = Date.parse(races[0].date), t1 = Date.parse(races[races.length - 1].date);
+  const x = (d: string) => L + ((Date.parse(d) - t0) / (t1 - t0)) * (W - L - R);
+  const years = [...new Set(races.map((r) => r.date.slice(0, 4)))];
+  return (
+    <svg className="strip" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${shown} of ${races.length} races, placed by date`}>
+      <line x1={L} x2={W - R} y1={20} y2={20} className="strip__grid" />
+      {races.slice(0, shown).map((r, i) => <circle key={i} cx={x(r.date)} cy={20} r={4} className="strip__dot" />)}
+      {years.map((y) => {
+        const d = races.find((r) => r.date.startsWith(y))!.date;
+        return <text key={y} x={Math.max(L + 12, Math.min(W - R - 12, x(d)))} y={H - 6} className="strip__axis" textAnchor="middle">{y}</text>;
+      })}
+    </svg>
+  );
 }
 
 /** Chance a dog on her schedule survives the first n starts, at each quarter's catastrophic rate. */
 function survivalAfter(races: BetsyRace[], n: number): number {
   return races.slice(0, n).reduce((p, r) => p * (1 - (CATASTROPHIC_BY_QUARTER[quarterOf(r.date)]?.rate ?? CATASTROPHIC_PER_START)), 1);
-}
-
-function Bars({ rows, max, unit = '' }: { rows: { name: string; v: number; me?: boolean }[]; max: number; unit?: string }) {
-  return (
-    <div className="bars">
-      {rows.map((r) => (
-        <div key={r.name} className={`bars__row${r.me ? ' is-me' : ''}`}>
-          <span>{r.name}</span>
-          <div className="bars__bar"><i style={{ width: `${(r.v / max) * 100}%` }} /></div>
-          <b className="mono">{r.v}{unit}</b>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** Her whole litter's racing record, as The Greyhound Recorder lists it, with a totals row. */
-function LitterTable() {
-  const rows = BETSY.litter;
-  const sum = (k: 'starts' | 'wins' | 'seconds' | 'thirds' | 'prizemoney_aud') => rows.reduce((s, r) => s + r[k], 0);
-  const winPct = (w: number, s: number) => (s ? `${((w / s) * 100).toFixed(1)}%` : '–');
-  const money = (n: number) => (n ? `$${fmt(n)}` : '–');
-  return (
-    <div className="tablewrap">
-      <table className="littertable">
-        <caption className="sr-only">Racing record of Betsy's litter of {rows.length}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Name</th><th scope="col">Starts</th><th scope="col">Wins</th><th scope="col">2nd</th>
-            <th scope="col">3rd</th><th scope="col">Prize money</th><th scope="col">Win %</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name} className={r.name === BETSY.racing_name ? 'is-me' : undefined}>
-              <th scope="row">{r.name}{r.name === BETSY.racing_name ? ' (Betsy)' : ''}</th>
-              <td>{r.starts}</td><td>{r.wins}</td><td>{r.seconds}</td><td>{r.thirds}</td>
-              <td>{money(r.prizemoney_aud)}</td><td>{winPct(r.wins, r.starts)}</td>
-            </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">Totals</th>
-            <td>{sum('starts')}</td><td>{sum('wins')}</td><td>{sum('seconds')}</td><td>{sum('thirds')}</td>
-            <td>{money(sum('prizemoney_aud'))}</td><td>{winPct(sum('wins'), sum('starts'))}</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-  );
 }
 
 function Stat({ n, unit, label }: { n: ReactNode; unit?: string; label: string }) {
@@ -176,7 +128,7 @@ function ThousandBetsys({ races }: { races: BetsyRace[] }) {
   );
 }
 
-type Phase = 'birth' | 'trial' | 'race' | 'career' | 'retired' | 'after' | 'litters' | 'rescue' | 'home';
+type Phase = 'birth' | 'trial' | 'career' | 'retired' | 'after' | 'litters' | 'rescue' | 'home';
 
 export function BetsyStory({ onRandom, onBack }: { onRandom: () => void; onBack: () => void }) {
   const races = useMemo(betsyStarts, []);
@@ -191,7 +143,6 @@ export function BetsyStory({ onRandom, onBack }: { onRandom: () => void; onBack:
     <>
       {phase === 'birth' && <BirthStep go={go} />}
       {phase === 'trial' && <TrialStep trial={trial} go={go} />}
-      {phase === 'race' && <RaceStep {...props} />}
       {phase === 'career' && <CareerStep {...props} />}
       {phase === 'retired' && <RetiredStep {...props} />}
       {phase === 'after' && <AfterStep go={go} />}
@@ -269,7 +220,6 @@ function BirthStep({ go }: { go: (p: Phase) => void }) {
 function TrialStep({ trial, go }: { trial: (typeof BETSY.races)[number]; go: (p: Phase) => void }) {
   const [rolled, setRolled] = useState(false);
   const [landed, setLanded] = useState(false);
-  const t = trial as typeof trial & { margin_lengths?: number };
   return (
     <Screen label="Betsy's trial">
       <Kicker>Education · {ageText(betsyAgeAt(trial.date))} old</Kicker>
@@ -283,56 +233,9 @@ function TrialStep({ trial, go }: { trial: (typeof BETSY.races)[number]; go: (p:
       {!rolled && <button className="btn" onClick={() => setRolled(true)}>Roll</button>}
       {landed && (
         <div className="reveal">
-          <p className="big">
-            {dateText(trial.date)}, {trial.track.split(' (')[0]}: she wins her trial{t.margin_lengths ? ` by ${t.margin_lengths} lengths` : ''} in{' '}
-            {trial.time_s}s.
-          </p>
+          <p className="big">{dateText(trial.date)}: she passes her trial.</p>
           <p>A week later she runs her first race.</p>
-          <button className="btn" onClick={() => go('race')}>To the track</button>
-        </div>
-      )}
-    </Screen>
-  );
-}
-
-function RaceStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void }) {
-  const [i, setI] = useState(0);
-  const [mode, setMode] = useState<'card' | 'race' | 'result'>('card');
-  const r = races[i];
-  const box = ((i * 5 + 3) % 8) + 1;
-  const surv = survivalAfter(races, i + 1);
-  return (
-    <Screen label={`Race ${i + 1}`}>
-      <Kicker>Race {i + 1} of {races.length} · {dateText(r.date)} · {ageText(betsyAgeAt(r.date))} old</Kicker>
-      {mode === 'card' && (
-        <>
-          <h1 className="title">{trackName(r)}</h1>
-          <p className="lede">{r.distance_m}m · grade {r.grade}{i === 0 ? ' · her first race' : ''}</p>
-          <p className="note">
-            This is her real race: she finishes where she really finished. Tap to cheer her on anyway. Every start carried the same risks: about{' '}
-            {Math.round(INJURY_PER_START * 1000)} in 1,000 starts ended in an injury, and 0.5 to 1.1 in 1,000 in a death.
-          </p>
-          <button className="btn" onClick={() => setMode('race')}>Into the boxes</button>
-        </>
-      )}
-      {mode === 'race' && <MiniRace key={i} yourBox={box} onDecide={() => toStart(r, i)} onFinish={() => setMode('result')} />}
-      {mode === 'result' && (
-        <div className="reveal">
-          <h1 className="title">{r.finish === 1 ? 'Winner' : ordinal(r.finish)}</h1>
-          <p className="big">
-            {r.finish === 1 ? `Won in ${r.time_s}s. Second: ${r.winner_or_second}.` : `${ordinal(r.finish)} in ${r.time_s}s. Won by ${r.winner_or_second}.`}
-          </p>
-          <p className="muted">Home safe from start {i + 1}. The chance of a dog on her schedule getting this far: {(surv * 100).toFixed(2)}%.</p>
-          <div className="row">
-            {i + 1 < MANUAL_RACES ? (
-              <>
-                <button className="btn" onClick={() => { setI(i + 1); setMode('card'); }}>Next race</button>
-                <button className="btn btn--ghost" onClick={() => go('career')}>Fast-forward</button>
-              </>
-            ) : (
-              <button className="btn" onClick={() => go('career')}>Fast-forward her career</button>
-            )}
-          </div>
+          <button className="btn" onClick={() => go('career')}>To the track</button>
         </div>
       )}
     </Screen>
@@ -341,7 +244,7 @@ function RaceStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void })
 
 function CareerStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void }) {
   const reduced = prefersReducedMotion();
-  const [n, setN] = useState(reduced ? races.length : MANUAL_RACES);
+  const [n, setN] = useState(reduced ? races.length : 1);
   const done = n >= races.length;
   const note = n > 0 ? noteFor(races[n - 1], n - 1, races) : null;
   useEffect(() => {
@@ -349,30 +252,24 @@ function CareerStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void 
     const t = setTimeout(() => setN((x) => x + 1), note ? 1700 : 160);
     return () => clearTimeout(t);
   }, [n, done, note]);
-  const shown = races.slice(0, n);
-  const starts = shown.map(toStart);
-  const wins = shown.filter((r) => r.finish === 1).length;
-  const places = shown.filter((r) => r.finish === 2 || r.finish === 3).length;
-  const last = shown[shown.length - 1];
+  const last = races[n - 1];
+  const years = (Date.parse(races[races.length - 1].date) - Date.parse(races[0].date)) / (365.25 * DAY);
   return (
     <Screen label="Betsy's career">
       <Kicker>{last ? `${dateText(last.date)} · ${ageText(betsyAgeAt(last.date))} old` : 'Racing'}</Kicker>
       <h1 className="title">{done ? 'Her career' : 'Racing on'}</h1>
-      <CareerStrip starts={starts} debut={betsyAgeAt(races[0].date)} label={`Betsy's ${n} races`} />
+      <RaceDots races={races} shown={n} />
       <dl className="tally">
         <div><dt>Races</dt><dd>{n}</dd></div>
-        <div><dt>Wins</dt><dd>{wins}</dd></div>
-        <div><dt>2nd/3rd</dt><dd>{places}</dd></div>
-        <div><dt>Win %</dt><dd>{n ? Math.round((wins / n) * 100) : 0}</dd></div>
         <div><dt>Home safe</dt><dd>{n}</dd></div>
       </dl>
-      {last && <p className="ticker mono">#{n} {trackName(last)} {last.distance_m}m · {ordinal(last.finish)}</p>}
+      <p className="note">Every start carried the same risks: about {Math.round(INJURY_PER_START * 1000)} in 1,000 starts ended in an injury, and 0.5 to 1.1 in 1,000 in a death.</p>
       <p className={`callout${note ? '' : ' callout--empty'}`} aria-live="polite">{note ?? ' '}</p>
       {!done && <button className="btn btn--ghost skip" onClick={() => setN(races.length)}>Skip to the end</button>}
       {done && (
         <div className="reveal">
           <p className="big">
-            {races.length} races, {wins} wins, ${fmt(BETSY.summary.prizemoney_aud)} in prize money. Last race {dateText(last.date)}, at{' '}
+            {races.length} races in about {Math.round(years * 2) / 2} years, all in New South Wales. Last race {dateText(last.date)}, at{' '}
             {ageText(betsyAgeAt(last.date))}.
           </p>
           <button className="btn" onClick={() => go('retired')}>Retire</button>
@@ -383,57 +280,15 @@ function CareerStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void 
 }
 
 function RetiredStep({ races, go }: { races: BetsyRace[]; go: (p: Phase) => void }) {
-  const wins = races.filter((r) => r.finish === 1).length;
-  const litter = [...BETSY.litter].sort((a, b) => b.wins - a.wins);
-  const litterStarts = litter.reduce((s, x) => s + x.starts, 0);
-  const litterWins = litter.reduce((s, x) => s + x.wins, 0);
-  const sire = progenyWinRate(BETSY.breeding.sire.progeny_by_year);
-  const dam = progenyWinRate(BETSY.breeding.dam.progeny_by_year);
-  const strike = wins / races.length;
-  const metres = races.reduce((s, r) => s + r.distance_m, 0);
-  const secs = races.reduce((s, r) => s + r.time_s, 0);
-  const best400 = Math.min(...races.filter((r) => r.distance_m === 400).map((r) => r.time_s));
-  const tracks = Object.entries(races.reduce<Record<string, number>>((m, r) => ((m[trackName(r)] = (m[trackName(r)] ?? 0) + 1), m), {})).sort(
-    (a, b) => b[1] - a[1],
-  );
   const surv = survivalAfter(races, races.length);
   return (
-    <Screen label="Betsy's career in numbers">
+    <Screen label="Betsy retires">
       <Kicker>Retired · {ageText(betsyAgeAt(races[races.length - 1].date))}</Kicker>
       <h1 className="title">She came home</h1>
       <p className="lede">
         From all {races.length} races. 1 in {Math.round(1 / (1 - surv))} dogs who ran her races would not have.
       </p>
       <ThousandBetsys races={races} />
-
-      <h2 className="title title--sm">The winner of her litter</h2>
-      <p>Her litter raced {litterStarts} times. She won {wins} of them, more than any of her brothers and sisters.</p>
-      <Bars rows={litter.map((x) => ({ name: x.name, v: x.wins, me: x.name === BETSY.racing_name }))} max={litter[0].wins} unit=" wins" />
-      <LitterTable />
-
-      <h2 className="title title--sm">Better than most</h2>
-      <p>
-        She won {Math.round(strike * 100)}% of her races, about {(strike / sire.rate).toFixed(1)} times her father’s progeny average over{' '}
-        {fmt(sire.starts)} starts.
-      </p>
-      <Bars
-        rows={[
-          { name: 'Betsy', v: Math.round(strike * 100), me: true },
-          { name: 'Her litter', v: +((litterWins / litterStarts) * 100).toFixed(1) },
-          { name: 'Mum’s pups', v: +(dam.rate * 100).toFixed(1) },
-          { name: 'Dad’s pups', v: +(sire.rate * 100).toFixed(1) },
-        ]}
-        max={Math.round(strike * 100)}
-        unit="%"
-      />
-
-      <h2 className="title title--sm">All in New South Wales</h2>
-      <Bars rows={tracks.map(([k, v]) => ({ name: k, v }))} max={tracks[0][1]} />
-      <div className="stats">
-        <Stat n={(metres / 1000).toFixed(1)} unit="km" label="run in races" />
-        <Stat n={`${Math.floor(secs / 60)}m ${Math.round(secs % 60)}s`} label="total time racing" />
-        <Stat n={((400 / best400) * 3.6).toFixed(1)} unit="km/h" label={`in her best 400m (${best400}s)`} />
-      </div>
       <button className="btn" onClick={() => go('after')}>What happens next</button>
     </Screen>
   );
@@ -513,7 +368,7 @@ function LittersStep({ go }: { go: (p: Phase) => void }) {
               {l.pups.map((p, j) => (
                 <li key={p.name} className="litters__pup" style={{ animationDelay: reduced ? '0s' : `${j * 150}ms` }}>
                   <PupIcon fill={j % 2 ? COAT_FILL.black : '#6b4a2b'} size={30} />
-                  <span><b>{p.name}</b> · {p.starts} start{p.starts === 1 ? '' : 's'}{p.wins ? `, ${p.wins} win${p.wins === 1 ? '' : 's'}` : ''}</span>
+                  <span><b>{p.name}</b> · raced {p.starts === 1 ? 'once' : `${p.starts} times`}</span>
                 </li>
               ))}
             </ul>

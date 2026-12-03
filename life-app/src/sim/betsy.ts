@@ -115,8 +115,6 @@ export interface Hurdle {
 export function betsyLuck(): Hurdle[] {
   const starts = betsyStarts();
   const surv = betsySurvival();
-  const sire = progenyWinRate(BETSY.breeding.sire.progeny_by_year);
-  const strike = BETSY.summary.wins / BETSY.summary.starts;
   // Short on purpose: the method behind each number is in the "Where the odds come from" panel.
   const unhurt = 1 - betsyAnyInjury();
   const lasting = shareRacersWithStarts(starts.length);
@@ -132,10 +130,6 @@ export function betsyLuck(): Hurdle[] {
     {
       id: 'long', title: `She raced ${starts.length} times`, chance: lasting,
       text: `Only about 1 in ${Math.round(1 / lasting)} racers last that long.`,
-    },
-    {
-      id: 'strike', title: `She won ${Math.round(strike * 100)}% of her races`, chance: sire.rate,
-      text: `More than twice as often as her father’s other pups.`,
     },
   ];
 }

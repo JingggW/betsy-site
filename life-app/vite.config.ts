@@ -59,7 +59,7 @@ const crawlable = {
 <h1>One Greyhound Life</h1>
 <p>${esc(SUMMARY)}</p>
 <p>The chances come from published figures, mostly reports by the NSW Greyhound Welfare &amp; Integrity Commission (GWIC) and Greyhound Racing NSW from 2020–21, the years Betsy raced. Where nothing is published, the game uses its own estimate and says so.</p>
-<p>It is based on Betsy, a black greyhound who raced in New South Wales and is now a senior couch dog in Melbourne. After a random life you can play through hers, race by race, from her real racing record.</p>
+<p>It is based on Betsy, a black greyhound who raced in New South Wales and is now a senior couch dog in Melbourne. After a random life you can play through hers, step by step, from her real record.</p>
 <p><a href="/">Meet Betsy, the greyhound behind the game</a> · <a href="/travel">Where you can take a dog from Melbourne</a></p>
 <h2>The numbers behind the game</h2>
 <p>Every figure the game uses or shows, with its source. All are for New South Wales unless the source says otherwise. Figures marked “estimate” are our own model, not published numbers.</p>
