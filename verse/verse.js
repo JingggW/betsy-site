@@ -9,7 +9,7 @@
   // text-style glyphs (︎ keeps iOS from turning them into emoji)
   var ICON = { born: '✿', named: '✎', trainer: '⚑︎', race: '◎', highlight: '★', injury: '✚', retired: '◐', bred: '♡︎', litter: '∴', owner: '◇', rescue: '☂︎', adopted: '⌂', deceased: '○' };
   var CHAPTERS = [
-    { id: 'family', title: 'Born into a famous family', kicker: 'chapter one' },
+    { id: 'family', title: 'Born in Victoria', kicker: 'chapter one' },
     { id: 'racing', title: 'Racing', kicker: 'chapter two · New South Wales' },
     { id: 'breeding', title: 'Breeding', kicker: 'chapter three · Victoria' },
     { id: 'pups', title: 'Her pups, out in the world', kicker: 'meanwhile' },
@@ -206,8 +206,8 @@
     // hand-placed layout, viewBox 400 x 470
     var N = [
       { id: 'aston-elle', x: 210, y: 36, sub: '× Barcia Bale' },
-      { id: 'aston-miley', x: 135, y: 130, sub: 'mum · Cup finalist' },
-      { id: 'aston-dee-bee', x: 315, y: 130, sub: 'uncle · 2017 Cup winner' },
+      { id: 'aston-miley', x: 135, y: 130, sub: 'mum' },
+      { id: 'aston-dee-bee', x: 315, y: 130, sub: 'uncle' },
       { id: 'aston-tatum', x: 42, y: 275, label: 'Betsy', sub: 'Aston Tatum', me: true },
       { id: 'aston-maeve', x: 124, y: 275, sub: '+5 littermates' },
       { id: 'aston-rupee', x: 216, y: 275 },

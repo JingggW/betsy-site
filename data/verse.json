@@ -33,7 +33,7 @@
    "breeder": "Raymond Borda",
    "litterId": "miley-litter",
    "status": "retired",
-   "summary": "Won the 2017 Melbourne Cup. Aston Miley's litter brother, so Betsy's uncle.",
+   "summary": "Aston Miley's litter brother, so Betsy's uncle.",
    "sources": [
     {
      "label": "GRV news, 7 Dec 2017",
@@ -52,7 +52,7 @@
    "breeder": "Raymond Borda",
    "litterId": "miley-litter",
    "status": "retired",
-   "summary": "Betsy's mum. Ran 7th in the 2017 Melbourne Cup final and 3rd in the Geelong Cup. 19 starts, 8 wins.",
+   "summary": "Betsy's mum. 19 starts, 8 wins, then retired to breeding in January 2018.",
    "sources": [
     {
      "label": "GRV FastTrack, dog details",
@@ -80,7 +80,7 @@
    "breeder": "Raymond Borda",
    "litterId": "L0",
    "status": "retired",
-   "summary": "Betsy. Raced 53 times in NSW, won 22. Then had three litters in Victoria. Now napping in Melbourne.",
+   "summary": "Betsy. Raced 53 times in NSW. Then had three litters in Victoria. Now napping in Melbourne.",
    "sources": [
     {
      "label": "GRV FastTrack, dog details",
@@ -296,15 +296,11 @@
    "breeder": "Raymond Borda",
    "litterId": "rupee-litter",
    "status": "retired",
-   "summary": "Half-brother. 2021/22 Victorian Greyhound of the Year; GRV called him \"the world's fastest greyhound\". Trained by Glenn Rounds. 42 starts, 23 wins, $605,335.",
+   "summary": "Half-brother, by KC And All. 42 starts, 23 wins.",
    "sources": [
     {
      "label": "GRV FastTrack, dog details",
      "url": "https://fasttrack.grv.org.au/Dog/Details/460744667"
-    },
-    {
-     "label": "GRV news, 19 Aug 2022",
-     "url": "https://www.grv.org.au/news/2022/08/19/simply-the-best-aston-rupee-crowned-victorian-greyhound-of-the-year/"
     }
    ],
    "starts": 42,
@@ -981,20 +977,6 @@
  "events": [
   {
    "dogId": "aston-miley",
-   "date": "2017",
-   "type": "highlight",
-   "title": "Mum runs in the Melbourne Cup final",
-   "detail": "Aston Miley ran 7th. Her litter brother Aston Dee Bee won it. She was also 3rd in the Geelong Cup.",
-   "place": "",
-   "confidence": "stated",
-   "source": {
-    "label": "GRV news, 7 Dec 2017",
-    "url": "https://www.grv.org.au/news/2017/12/07/aston-breeding-triumph-dee-lights-borda/"
-   },
-   "chapter": "family"
-  },
-  {
-   "dogId": "aston-miley",
    "date": "2018-01",
    "type": "retired",
    "title": "Mum retires to breeding",
@@ -1036,20 +1018,6 @@
    "chapter": "family"
   },
   {
-   "dogId": "aston-rupee",
-   "date": "2022-08",
-   "type": "highlight",
-   "title": "Half-brother named Greyhound of the Year",
-   "detail": "Aston Rupee (KC And All x Aston Miley) was Victorian Greyhound of the Year for 2021/22.",
-   "place": "",
-   "confidence": "stated",
-   "source": {
-    "label": "GRV news, 19 Aug 2022",
-    "url": "https://www.grv.org.au/news/2022/08/19/simply-the-best-aston-rupee-crowned-victorian-greyhound-of-the-year/"
-   },
-   "chapter": "family"
-  },
-  {
    "dogId": "aston-tatum",
    "date": "2019-12-10",
    "type": "trainer",
@@ -1067,8 +1035,8 @@
    "dogId": "aston-tatum",
    "date": "2020-02-07",
    "type": "race",
-   "title": "First race: a win",
-   "detail": "The Gardens, Newcastle, 400m. She won.",
+   "title": "First race",
+   "detail": "The Gardens, Newcastle, 400m.",
    "place": "The Gardens, NSW",
    "confidence": "stated",
    "source": {
@@ -1093,39 +1061,10 @@
   },
   {
    "dogId": "aston-tatum",
-   "date": "2020-09-26",
-   "type": "highlight",
-   "title": "Her best stretch",
-   "detail": "26 Sep to 20 Nov 2020: 12 races, 8 wins, 2 seconds. In 7 of those wins she led at every point of the race where positions were recorded.",
-   "place": "",
-   "confidence": "stated",
-   "source": {
-    "label": "The Greyhound Recorder, Aston Tatum",
-    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
-   },
-   "chapter": "racing",
-   "dateLabel": "Sep–Nov 2020"
-  },
-  {
-   "dogId": "aston-tatum",
-   "date": "2020-11-20",
-   "type": "highlight",
-   "title": "Wins her heat at Casino",
-   "detail": "484m. That got her into a Group 3 final.",
-   "place": "Casino, NSW",
-   "confidence": "stated",
-   "source": {
-    "label": "The Greyhound Recorder, Aston Tatum",
-    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
-   },
-   "chapter": "racing"
-  },
-  {
-   "dogId": "aston-tatum",
    "date": "2020-11-27",
    "type": "race",
-   "title": "Group 3 final at Casino",
-   "detail": "She ran 8th. It was the only Group race of her career.",
+   "title": "Last race of 2020",
+   "detail": "Casino, 484m, 8th.",
    "place": "Casino, NSW",
    "confidence": "stated",
    "source": {
@@ -1153,8 +1092,8 @@
    "dogId": "aston-tatum",
    "date": "2021-03-17",
    "type": "race",
-   "title": "Back, and winning",
-   "detail": "Won at Wauchope, 384m. Won there again on 14 April.",
+   "title": "Racing again",
+   "detail": "Wauchope, 384m.",
    "place": "Wauchope, NSW",
    "confidence": "stated",
    "source": {
@@ -1168,7 +1107,7 @@
    "date": "2021-05-31",
    "type": "retired",
    "title": "Last race",
-   "detail": "Maitland, 400m, 4th. 53 starts, 22 wins, $44,130 in all.",
+   "detail": "Maitland, 400m, 4th. Her 53rd start.",
    "place": "Maitland, NSW",
    "confidence": "stated",
    "source": {
