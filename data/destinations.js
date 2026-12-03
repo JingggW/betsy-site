@@ -17,12 +17,12 @@ window.BETSY_TRAVEL = {
     "searoad": {
       "t": "Searoad Ferries",
       "u": "https://www.searoad.com.au/ferry",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "mornpen": {
       "t": "Mornington Peninsula Shire: dogs",
       "u": "https://www.mornpen.vic.gov.au/Your-Property/Animals-and-Pets/Dogs-on-the-Peninsula",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-11-30"
     },
     "pi": {
       "t": "Travelnuity: dog-friendly Phillip Island",
@@ -77,12 +77,12 @@ window.BETSY_TRAVEL = {
     "pawmobile": {
       "t": "Pawmobile: regular services",
       "u": "https://pawmobile.com.au/our-services/our-regular-services/",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "sharp": {
       "t": "Sharp Airlines: carriage of animals",
       "u": "https://sharpairlines.com.au/travel-information/transporting-pets",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "virgin": {
       "t": "Virgin Australia: Pets in Cabin",
@@ -92,7 +92,7 @@ window.BETSY_TRAVEL = {
     "dogmovers": {
       "t": "Dogmovers: 2026 interstate price guide",
       "u": "https://dogmovers.com.au/pet-transport-costs-australia/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-11-30"
     },
     "kiPets": {
       "t": "SeaLink: taking pets to Kangaroo Island",
@@ -132,7 +132,7 @@ window.BETSY_TRAVEL = {
     "vline": {
       "t": "V/Line: bikes, luggage & animals",
       "u": "https://aws-public.vline.com.au/Fares-general-info/Bikes-Luggage-Animals",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "tnDay": {
       "t": "Travelnuity: dog-friendly day trips from Melbourne",
@@ -152,22 +152,22 @@ window.BETSY_TRAVEL = {
     "wpf": {
       "t": "Western Port Ferries: service info",
       "u": "https://westernportferries.com.au/service-updates",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "ppf": {
       "t": "Port Phillip Ferries: Geelong ↔ Portarlington",
       "u": "https://www.portphillipferries.com.au/tickets-times/geelong-to-portarlington",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "uber": {
       "t": "Uber: Uber Pet goes national",
       "u": "https://www.uber.com/au/en/newsroom/uberpet-goes-national/",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     "uberFee": {
       "t": "Uber: Uber Pet launch (surcharge)",
       "u": "https://www.uber.com/au/en/newsroom/uberpetgoesnational/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-11-30"
     },
     "nz": {
       "t": "Travelnuity: flying a dog Australia to NZ",
@@ -252,9 +252,9 @@ window.BETSY_TRAVEL = {
           "mode": "drive",
           "what": "Uber Pet",
           "hrs": 0.6,
-          "cost": 7,
-          "costText": "~$6–7 extra",
-          "note": "Pet surcharge on top of the fare (launch pricing)."
+          "cost": 6,
+          "costText": "$6 extra",
+          "note": "Flat pet surcharge on top of the fare."
         }
       ],
       "yes": [
@@ -269,7 +269,7 @@ window.BETSY_TRAVEL = {
         "uber",
         "uberFee"
       ],
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "altona",
@@ -308,9 +308,9 @@ window.BETSY_TRAVEL = {
           "mode": "drive",
           "what": "Uber Pet",
           "hrs": 0.5,
-          "cost": 7,
-          "costText": "~$6–7 extra",
-          "note": "Pet surcharge on top of the fare (launch pricing)."
+          "cost": 6,
+          "costText": "$6 extra",
+          "note": "Flat pet surcharge on top of the fare."
         }
       ],
       "yes": [
@@ -554,7 +554,7 @@ window.BETSY_TRAVEL = {
       "src": [
         "wpf"
       ],
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "mornington",
@@ -603,7 +603,7 @@ window.BETSY_TRAVEL = {
         "searoad",
         "mornpen"
       ],
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "phillip",
@@ -791,7 +791,7 @@ window.BETSY_TRAVEL = {
       "src": [
         "sharp"
       ],
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "adelaide",
