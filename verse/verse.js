@@ -4,7 +4,6 @@
   var $ = function (id) { return document.getElementById(id); };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var STATES = ['NSW', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'NT', 'ACT'];
-  var STATE_NAMES = { NSW: 'New South Wales', VIC: 'Victoria', QLD: 'Queensland', SA: 'South Australia', WA: 'Western Australia', TAS: 'Tasmania', NT: 'Northern Territory', ACT: 'ACT' };
   var EVENT_TYPES = ['born', 'named', 'trainer', 'race', 'highlight', 'injury', 'retired', 'bred', 'litter', 'owner', 'rescue', 'adopted', 'deceased'];
   // text-style glyphs (︎ keeps iOS from turning them into emoji)
   var ICON = { born: '✿', named: '✎', trainer: '⚑︎', race: '◎', highlight: '★', injury: '✚', retired: '◐', bred: '♡︎', litter: '∴', owner: '◇', rescue: '☂︎', adopted: '⌂', deceased: '○' };
@@ -16,7 +15,6 @@
     { id: 'rescue', title: 'Rescue', kicker: 'chapter four' },
     { id: 'home', title: 'Home', kicker: 'chapter five · now' }
   ];
-  var ORD = ['1st', '2nd', '3rd'];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -31,7 +29,6 @@
     return p.length === 3 ? (+p[2]) + ' ' + m : m;
   }
   function when(e) { return e.dateLabel || fmtDate(e.date); }
-  function money(n) { return '$' + Number(n).toLocaleString('en-AU'); }
   function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function stateOf(place) {
     var m = String(place || '').match(/\b(NSW|VIC|QLD|SA|WA|TAS|NT|ACT)\b/);
@@ -120,10 +117,9 @@
   function pupStats() {
     var states = {};
     var raced = pups.filter(function (d) { return d.starts > 0; });
-    raced.forEach(function (d) {
-      (eventsOf[d.id] || []).forEach(function (e) { var s = stateOf(e.place); if (s) states[s] = 1; });
+    raced.concat(subject ? [subject] : []).forEach(function (d) {
+      (d.raceStates || []).forEach(function (s) { states[s] = 1; });
     });
-    (D.races || []).forEach(function (r) { if (r.dogId === D.subject) { var s = stateOf(r.track); if (s) states[s] = 1; } });
     return {
       total: pups.length,
       raced: raced.length,
@@ -254,50 +250,6 @@
     $('vs-tree').innerHTML = svg;
   }
 
-  // ---------- races ----------
-  var raceSort = { k: 'date', dir: 1 };
-  function renderRaces() {
-    var rs = (D.races || []).filter(function (r) { return r.dogId === D.subject; });
-    var box = $('vs-races');
-    if (!rs.length) { box.innerHTML = '<p class="vs-note">Her full race list is still to come.</p>'; return; }
-    var wins = rs.filter(function (r) { return r.finish === 1; }).length;
-    var places = rs.filter(function (r) { return r.finish === 2 || r.finish === 3; }).length;
-    var tracks = {};
-    rs.forEach(function (r) { tracks[r.track] = (tracks[r.track] || 0) + 1; });
-    var first = rs[0].date, last = rs[rs.length - 1].date;
-    box.innerHTML =
-      '<ul class="vs-strip vs-strip--small"><li><b>' + rs.length + '</b><span>starts</span></li><li><b>' + wins + '</b><span>wins</span></li>' +
-      '<li><b>' + places + '</b><span>2nds &amp; 3rds</span></li><li><b>' + Object.keys(tracks).length + '</b><span>tracks, all NSW</span></li></ul>' +
-      '<p class="vs-note">' + esc(fmtDate(first)) + ' to ' + esc(fmtDate(last)) + '. ' +
-      Object.keys(tracks).sort(function (a, b) { return tracks[b] - tracks[a]; }).map(function (t) { return esc(t.replace(/ \(.*?NSW\)/, '')) + ' ' + tracks[t]; }).join(' · ') +
-      '. ' + sourceLink(D.racesSource) + '</p>' +
-      '<details class="vs-races"><summary>See all ' + rs.length + ' starts</summary><div class="vs-tablewrap"><table><caption class="sr-only">Every race start, sortable</caption><thead><tr>' +
-      [['date', 'Date'], ['track', 'Track'], ['distance_m', 'm'], ['grade', 'Grade'], ['finish', 'Place']].map(function (h) {
-        return '<th scope="col"><button type="button" data-sort="' + h[0] + '">' + h[1] + '</button></th>';
-      }).join('') + '</tr></thead><tbody id="vs-race-body"></tbody></table></div></details>';
-    function draw() {
-      var k = raceSort.k, dir = raceSort.dir;
-      var rows = rs.slice().sort(function (a, b) {
-        var x = a[k], y = b[k];
-        return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir || a.date.localeCompare(b.date);
-      });
-      $('vs-race-body').innerHTML = rows.map(function (r) {
-        return '<tr' + (r.finish === 1 ? ' class="win"' : '') + '><td>' + esc(fmtDate(r.date)) + '</td><td>' + esc(r.track.replace(/ \(.*?NSW\)/, '')) +
-          '</td><td>' + r.distance_m + '</td><td>' + esc(r.grade) + '</td><td>' + (ORD[r.finish - 1] || ordinal(r.finish)) + '</td></tr>';
-      }).join('');
-      box.querySelectorAll('th button').forEach(function (b) {
-        b.parentNode.setAttribute('aria-sort', b.dataset.sort === k ? (dir > 0 ? 'ascending' : 'descending') : 'none');
-      });
-    }
-    box.querySelector('thead').addEventListener('click', function (ev) {
-      var b = ev.target.closest('button[data-sort]');
-      if (!b) return;
-      raceSort = { k: b.dataset.sort, dir: raceSort.k === b.dataset.sort ? -raceSort.dir : 1 };
-      draw();
-    });
-    draw();
-  }
-
   // ---------- litters ----------
   function coatClass(c) { return 'coat-' + String(c || '').toLowerCase().replace(/[^a-z]+/g, '-'); }
   function pupTag(d) {
@@ -334,33 +286,6 @@
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-  // ---------- places ----------
-  function renderPlaces() {
-    var by = {};
-    function add(state, track, who) {
-      by[state] = by[state] || {};
-      by[state][track] = by[state][track] || [];
-      if (by[state][track].indexOf(who) < 0) by[state][track].push(who);
-    }
-    (D.races || []).forEach(function (r) {
-      var st = stateOf(r.track); if (st) add(st, r.track.replace(/ \(.*?\)/, ''), 'Betsy');
-    });
-    pups.forEach(function (d) {
-      (eventsOf[d.id] || []).forEach(function (e) {
-        var st = stateOf(e.place);
-        if (st && (e.type === 'race' || e.type === 'injury')) add(st, e.place.replace(/,.*$/, ''), d.name);
-      });
-    });
-    var order = STATES.filter(function (s) { return by[s]; });
-    $('vs-places').innerHTML = '<p class="vs-note">Tracks named in the records above. Betsy raced only in NSW; her pups ended up in four states.</p>' +
-      '<div class="vs-places">' + order.map(function (s) {
-        return '<section class="vs-place"><h3>' + s + ' <span>' + esc(STATE_NAMES[s]) + '</span></h3><ul>' +
-          Object.keys(by[s]).sort().map(function (t) {
-            return '<li><b>' + esc(t) + '</b> ' + by[s][t].map(function (n) { return '<span class="vs-who' + (n === 'Betsy' ? ' vs-who--me' : '') + '">' + esc(n) + '</span>'; }).join(' ') + '</li>';
-          }).join('') + '</ul></section>';
-      }).join('') + '</div>';
-  }
-
   // ---------- sources ----------
   function renderSources() {
     var seen = {}, list = [];
@@ -373,7 +298,6 @@
     D.events.forEach(function (e) { add(e.source); });
     D.litters.forEach(function (l) { add(l.source); });
     D.dogs.forEach(function (d) { (d.sources || []).forEach(add); });
-    add(D.racesSource);
     var GROUPS = [
       ['Stewards reports (GRV, GWIC)', /stewards report/i],
       ['GRV FastTrack records', /^GRV (FastTrack|results)/],
@@ -406,7 +330,7 @@
       ['Sex', d.sex], ['Coat', d.colour], ['Whelped', fmtDate(d.whelped)],
       ['Parents', (d.sire || '?') + ' × ' + (d.dam || '?')],
       ['Breeder', d.breeder],
-      ['Record', d.starts != null ? d.starts + ' starts, ' + d.wins + ' wins' + (d.seconds != null ? ', ' + d.seconds + ' 2nds, ' + d.thirds + ' 3rds' : '') + (d.prizemoney != null ? ', ' + money(d.prizemoney) : '') + (d.asOf ? ' (at ' + fmtDate(d.asOf) + ')' : '') : ''],
+      ['Raced', d.starts != null ? (d.starts === 1 ? 'once' : d.starts + ' times') + (d.raceStates ? ', in ' + d.raceStates.join(', ') : '') : ''],
       ['Status', d.name ? ({ racing: 'racing', retired: 'retired', deceased: 'retired (deceased)', unknown: 'unknown' }[d.status] || d.status) : ''],
       ['Kept for breeding', d.bredOn === false ? 'no' : d.bredOn === true ? 'yes' : '']
     ].filter(function (f) { return f[1]; });
@@ -450,7 +374,7 @@
       showErrors(v.errs);
       if (!v.ok) return;
       derive(data);
-      renderStrip(); renderTimeline(); renderTree(); renderRaces(); renderLitters(); renderPlaces(); renderSources();
+      renderStrip(); renderTimeline(); renderTree(); renderLitters(); renderSources();
       wire();
     })
     .catch(function (err) {
