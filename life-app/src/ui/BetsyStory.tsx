@@ -9,7 +9,7 @@ import {
 } from '../sim/odds';
 import { ageText, DESTINATIONS, ordinal, type Start } from '../sim/engine';
 import { makeRng } from '../sim/rng';
-import { siteAsset } from '../paths';
+import { SITE_HOME_URL, siteAsset } from '../paths';
 import { RiskBar } from './Dice';
 import { CareerStrip, MiniRace } from './Career';
 import { LuckPanel } from './LuckPanel';
@@ -608,7 +608,8 @@ function HomeStep({ races, onRandom, onBack }: { races: BetsyRace[]; onRandom: (
       </div>
       <p className="muted small">
         Race and breeding data from <a href={BETSY.source} target="_blank" rel="noopener">The Greyhound Recorder</a>. Injury rates from the NSW
-        Greyhound Welfare &amp; Integrity Commission. Made for Betsy.
+        Greyhound Welfare &amp; Integrity Commission. Her full paper trail, including what happened to her 21 pups, is in{' '}
+        <a href={`${SITE_HOME_URL}verse/`}>Betsy Verse</a>. Made for Betsy.
       </p>
     </Screen>
   );

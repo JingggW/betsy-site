@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betsy Verse · a racing greyhound's paper trail</title>
+<meta name="description" content="Betsy raced as Aston Tatum in NSW, then had three litters in Victoria. This is her documented record and what happened to her 21 pups, with a public source for every fact.">
+<meta name="theme-color" content="#F4ECDD">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Betsy Verse · a racing greyhound's paper trail">
+<meta property="og:description" content="Her family, her 53 races, her three litters and what happened to her 21 pups. Every fact linked to a public record.">
+<meta property="og:url" content="https://betsy-site.pages.dev/verse/">
+<meta property="og:image" content="https://betsy-site.pages.dev/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Watercolor portrait of Betsy, a black senior greyhound">
+<meta property="og:site_name" content="Betsy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betsy-site.pages.dev/assets/img/og.jpg">
+<link rel="canonical" href="https://betsy-site.pages.dev/verse/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=6">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="nav__brand" href="/">Betsy</a>
+  <div class="nav__links">
+    <a href="/naps">Naps</a>
+    <a href="/wardrobe">Wardrobe</a>
+    <a href="/travel">Travel</a>
+    <a href="/life/">Life</a>
+    <a href="/verse/" aria-current="page">Verse</a>
+  </div>
+</nav>
+
+<main class="vs">
+  <header class="page-head vs-head">
+    <p class="kicker">racing name: Aston Tatum · whelped 1 April 2018</p>
+    <h1>Betsy <em>Verse</em></h1>
+    <p class="hand">Every racing greyhound has a paper trail. This is Betsy's, and her family's.</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="vs-error" id="vs-error" role="alert" hidden></div>
+
+  <section aria-label="In numbers"><ul class="vs-strip" id="vs-strip"></ul></section>
+
+  <section class="vs-sec" aria-labelledby="tl-h">
+    <h2 id="tl-h">Her life, on paper</h2>
+    <p class="vs-note">Each card links to the record it comes from. A dotted card marked <span class="vs-likely">likely</span> is our reading of the records, not something they say outright.</p>
+    <div id="vs-timeline"><p>Betsy was born in Victoria in 2018 to Aston Miley, a Melbourne Cup finalist. She raced 53 times in New South Wales and won 22, then had three litters, 21 pups in all, in Victoria. In May 2026 she was surrendered to Greyt Greys Rescue, and now she lives with us in Melbourne.</p></div>
+  </section>
+
+  <section class="vs-sec" aria-labelledby="fam-h">
+    <h2 id="fam-h">The family tree</h2>
+    <p class="vs-note">Tap a name to open that dog's card.</p>
+    <div class="vs-tree" id="vs-tree"></div>
+  </section>
+
+  <section class="vs-sec" aria-labelledby="race-h">
+    <h2 id="race-h">53 races</h2>
+    <div id="vs-races"></div>
+  </section>
+
+  <section class="vs-sec" aria-labelledby="lit-h" id="litters">
+    <h2 id="lit-h">Three litters, 21 pups</h2>
+    <p class="vs-note">One dot per pup, coloured by coat, as Greyhound Racing Victoria lists them. Tap any dot.</p>
+    <div id="vs-litters"></div>
+    <div class="vs-closing" id="vs-closing"></div>
+  </section>
+
+  <section class="vs-sec" aria-labelledby="map-h">
+    <h2 id="map-h">Where they ran</h2>
+    <div id="vs-places"></div>
+  </section>
+
+  <section class="vs-sec" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <p class="vs-note" id="vs-updated"></p>
+    <ul class="vs-sources" id="vs-sources"></ul>
+  </section>
+
+  <div class="foot-links">
+    <a href="/">← home</a>
+    <a href="/life/">play her life →</a>
+  </div>
+</main>
+
+<dialog class="vs-sheet" id="vs-sheet" aria-labelledby="vs-sheet-title">
+  <button class="vs-sheet__close" type="button" aria-label="Close" data-close>×</button>
+  <div id="vs-sheet-body"></div>
+</dialog>
+
+<noscript><p class="vs-note" style="text-align:center">This page needs JavaScript to draw the timeline. The raw data is at <a href="/data/verse.json">/data/verse.json</a>.</p></noscript>
+<script src="/verse/verse.js" defer></script>
+</body>
+</html>

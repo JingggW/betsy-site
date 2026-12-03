@@ -9,6 +9,7 @@ Plain HTML/CSS/JS. No build step, no dependencies.
     travel.html     "Can Betsy come?" dog-travel map; data in data/destinations.js
     life/           "One Greyhound Life" game (BUILT output, don't edit; source in life-app/)
     life-app/       game source: Vite + React + TypeScript
+    verse/          "Betsy Verse": her documented record + pups; renders data/verse.json (verse.js)
     _headers        Cloudflare Pages caching + security headers
     robots.txt, sitemap.xml   for search engines (update sitemap when adding a page)
     assets/style.css

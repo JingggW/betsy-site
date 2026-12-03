@@ -123,6 +123,7 @@ export function App() {
             <a href={`${SITE_HOME_URL}wardrobe`}>Wardrobe</a>
             <a href={`${SITE_HOME_URL}travel`}>Travel</a>
             <a href={import.meta.env.BASE_URL} aria-current="page">Life</a>
+            <a href={`${SITE_HOME_URL}verse/`}>Verse</a>
           </nav>
         </header>
       )}

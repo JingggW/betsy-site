@@ -355,3 +355,5 @@ a:hover { color: var(--pink-dark); }
   .about tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .about td { display: block; border: 0; padding: 2px 0; }
 }
+@media (max-width: 480px) { .topbar__links a { padding: 0 6px; letter-spacing: 0.08em; } }
+@media (max-width: 400px) { .topbar__links a { padding: 0 5px; font-size: 11px; letter-spacing: 0.04em; } }

@@ -1,0 +1,2121 @@
+{
+ "_readme": "Hand-editable. dogs / litters / events follow the generic greyhound schema; races is an optional per-start table. Every event needs a source (label + url; url may be empty only for family facts). confidence is 'stated' or 'inferred'. Checked against the cited sources on 2026-12-03.",
+ "updated": "2026-12-03",
+ "subject": "aston-tatum",
+ "dogs": [
+  {
+   "id": "aston-elle",
+   "name": "Aston Elle",
+   "sex": "bitch",
+   "colour": "",
+   "whelped": "",
+   "sire": "Bombastic Shiraz",
+   "dam": "Elite Oriental",
+   "breeder": null,
+   "litterId": null,
+   "status": "unknown",
+   "summary": "Betsy's grandmother. Dam of Aston Miley and Aston Dee Bee.",
+   "sources": [
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ]
+  },
+  {
+   "id": "aston-dee-bee",
+   "name": "Aston Dee Bee",
+   "sex": "dog",
+   "colour": "",
+   "whelped": "",
+   "sire": "Barcia Bale",
+   "dam": "Aston Elle",
+   "breeder": "Raymond Borda",
+   "litterId": "miley-litter",
+   "status": "retired",
+   "summary": "Won the 2017 Melbourne Cup. Aston Miley's litter brother, so Betsy's uncle.",
+   "sources": [
+    {
+     "label": "GRV news, 7 Dec 2017",
+     "url": "https://www.grv.org.au/news/2017/12/07/aston-breeding-triumph-dee-lights-borda/"
+    }
+   ]
+  },
+  {
+   "id": "aston-miley",
+   "name": "Aston Miley",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2015-04-02",
+   "sire": "Barcia Bale",
+   "dam": "Aston Elle",
+   "breeder": "Raymond Borda",
+   "litterId": "miley-litter",
+   "status": "retired",
+   "summary": "Betsy's mum. Ran 7th in the 2017 Melbourne Cup final and 3rd in the Geelong Cup. 19 starts, 8 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/1490820096"
+    },
+    {
+     "label": "GRV news, 7 Dec 2017",
+     "url": "https://www.grv.org.au/news/2017/12/07/aston-breeding-triumph-dee-lights-borda/"
+    }
+   ],
+   "starts": 19,
+   "wins": 8,
+   "seconds": 3,
+   "thirds": 3,
+   "prizemoney": 42195
+  },
+  {
+   "id": "aston-tatum",
+   "name": "Aston Tatum",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "retired",
+   "summary": "Betsy. Raced 53 times in NSW, won 22. Then had three litters in Victoria. Now napping in Melbourne.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/336135965"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ],
+   "callName": "Betsy",
+   "starts": 53,
+   "wins": 22,
+   "seconds": 9,
+   "thirds": 6,
+   "prizemoney": 44130,
+   "trainers": [
+    {
+     "name": "Jason Mackay",
+     "town": "Richmond Vale, NSW",
+     "from": "2019-12-10",
+     "to": "2020-07-06"
+    },
+    {
+     "name": "Mark Davidson",
+     "town": "Brandy Hill, NSW",
+     "from": "2020-07-06",
+     "to": "2022-04-19"
+    }
+   ],
+   "dna": true
+  },
+  {
+   "id": "aston-maeve",
+   "name": "Aston Maeve",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "retired",
+   "summary": "Betsy's littermate. 23 starts, 12 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    },
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/336135966"
+    }
+   ],
+   "starts": 23,
+   "wins": 12,
+   "seconds": 2,
+   "thirds": 4,
+   "prizemoney": 39715
+  },
+  {
+   "id": "aston-ariana",
+   "name": "Aston Ariana",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "unknown",
+   "summary": "Betsy's littermate. 16 starts, 1 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ],
+   "starts": 16,
+   "wins": 1,
+   "seconds": 1,
+   "thirds": 3,
+   "prizemoney": 1990
+  },
+  {
+   "id": "aston-lee",
+   "name": "Aston Lee",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "unknown",
+   "summary": "Betsy's littermate. 55 starts, 17 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ],
+   "starts": 55,
+   "wins": 17,
+   "seconds": 11,
+   "thirds": 6,
+   "prizemoney": 68020
+  },
+  {
+   "id": "aston-vuitton",
+   "name": "Aston Vuitton",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "unknown",
+   "summary": "Betsy's littermate. 28 starts, 5 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ],
+   "starts": 28,
+   "wins": 5,
+   "seconds": 2,
+   "thirds": 2,
+   "prizemoney": 5880
+  },
+  {
+   "id": "aston-barty",
+   "name": "Aston Barty",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "unknown",
+   "summary": "Betsy's littermate. 11 starts, 0 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ],
+   "starts": 11,
+   "wins": 0,
+   "seconds": 0,
+   "thirds": 0,
+   "prizemoney": 0
+  },
+  {
+   "id": "aston-rapide",
+   "name": "Aston Rapide",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2018-04-01",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "L0",
+   "status": "unknown",
+   "summary": "Betsy's littermate. 98 starts, 20 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+    },
+    {
+     "label": "The Greyhound Recorder, Aston Tatum",
+     "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+    }
+   ],
+   "starts": 98,
+   "wins": 20,
+   "seconds": 20,
+   "thirds": 14,
+   "prizemoney": 45370
+  },
+  {
+   "id": "aston-rupee",
+   "name": "Aston Rupee",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2019-04-28",
+   "sire": "KC And All",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "rupee-litter",
+   "status": "retired",
+   "summary": "Half-brother. 2021/22 Victorian Greyhound of the Year; GRV called him \"the world's fastest greyhound\". Trained by Glenn Rounds. 42 starts, 23 wins, $605,335.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/460744667"
+    },
+    {
+     "label": "GRV news, 19 Aug 2022",
+     "url": "https://www.grv.org.au/news/2022/08/19/simply-the-best-aston-rupee-crowned-victorian-greyhound-of-the-year/"
+    }
+   ],
+   "starts": 42,
+   "wins": 23,
+   "seconds": 9,
+   "thirds": 5,
+   "prizemoney": 605335
+  },
+  {
+   "id": "aston-fastnet",
+   "name": "Aston Fastnet",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2019-04-28",
+   "sire": "KC And All",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "rupee-litter",
+   "status": "racing",
+   "summary": "Half-brother, same litter as Aston Rupee. 25 starts, 11 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/460744668"
+    }
+   ],
+   "starts": 25,
+   "wins": 11,
+   "seconds": 3,
+   "thirds": 2,
+   "prizemoney": 79660
+  },
+  {
+   "id": "aston-exceed",
+   "name": "Aston Exceed",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2020-05-19",
+   "sire": "Fernando Bale",
+   "dam": "Aston Miley",
+   "breeder": "Raymond Borda",
+   "litterId": "exceed-litter",
+   "status": "racing",
+   "summary": "Half-brother. 11 starts, 8 wins.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/580330847"
+    }
+   ],
+   "starts": 11,
+   "wins": 8,
+   "seconds": 0,
+   "thirds": 0,
+   "prizemoney": 26970
+  },
+  {
+   "id": "aston-cavill",
+   "name": "Aston Cavill",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2022-04-01",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L1",
+   "status": "retired",
+   "summary": "One start: 7th at Shepparton, April 2024. GRV lists him as Retired.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/805519323"
+    },
+    {
+     "label": "GRV FastTrack, trainer history",
+     "url": "https://fasttrack.grv.org.au/Dog/Trainer/805519323"
+    },
+    {
+     "label": "GRV results, Shepparton 29 Apr 2024",
+     "url": "https://fasttrack.grv.org.au/RaceField/ViewRaces/900972947?raceId=0"
+    }
+   ],
+   "starts": 1,
+   "wins": 0,
+   "seconds": 0,
+   "thirds": 0,
+   "prizemoney": 0,
+   "trainers": [
+    {
+     "name": "Emma Scott",
+     "town": "Tatura, VIC",
+     "from": "2024-04-25",
+     "to": "2024-05-06"
+    }
+   ],
+   "bredOn": false
+  },
+  {
+   "id": "aston-dublin",
+   "name": "Aston Dublin",
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2022-04-01",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L1",
+   "status": "retired",
+   "summary": "One start: 8th at Healesville, July 2024. GRV lists her as Retired, not registered for breeding.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/805519327"
+    },
+    {
+     "label": "GRV FastTrack, trainer history",
+     "url": "https://fasttrack.grv.org.au/Dog/Trainer/805519327"
+    },
+    {
+     "label": "GRV results, Healesville 28 Jul 2024",
+     "url": "https://fasttrack.grv.org.au/RaceField/ViewRaces/1011984016?raceId=0"
+    }
+   ],
+   "starts": 1,
+   "wins": 0,
+   "seconds": 0,
+   "thirds": 0,
+   "prizemoney": 0,
+   "trainers": [
+    {
+     "name": "Michael Tharle",
+     "town": "Devon Meadows, VIC",
+     "from": "2024-07-08",
+     "to": "2024-08-05"
+    },
+    {
+     "name": "David Condon",
+     "town": "Devon Meadows, VIC",
+     "from": "2024-08-05",
+     "to": "2025-08-07"
+    }
+   ],
+   "bredOn": false
+  },
+  {
+   "id": "l1-unnamed-1",
+   "name": null,
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2022-04-01",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L1",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l1-unnamed-2",
+   "name": null,
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2022-04-01",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L1",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l1-unnamed-3",
+   "name": null,
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2022-04-01",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L1",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l1-unnamed-4",
+   "name": null,
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2022-04-01",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L1",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "aston-elijah",
+   "name": "Aston Elijah",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "racing",
+   "summary": "Still racing, at Townsville in Queensland. 60 starts: 6 wins, 14 seconds, 10 thirds, $21,305.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/886109694"
+    },
+    {
+     "label": "Field, Townsville 4 Dec 2026 R12",
+     "url": "https://www.thedogs.com.au/racing/townsville/2026-12-04/12/hara-s-herbie-at-stud"
+    }
+   ],
+   "starts": 60,
+   "wins": 6,
+   "seconds": 14,
+   "thirds": 10,
+   "prizemoney": 21305,
+   "asOf": "2026-12-03",
+   "trainers": [
+    {
+     "name": "Clarry (Clarence) Wilcox",
+     "town": "Majors Creek, QLD",
+     "from": "",
+     "to": ""
+    }
+   ],
+   "bredOn": false
+  },
+  {
+   "id": "miss-rubble",
+   "name": "Miss Rubble",
+   "sex": "bitch",
+   "colour": "blue",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "retired",
+   "summary": "Raced in South Australia. 19 starts: 1 win, 3 seconds, 1 third, $1,600. GRV lists her as Retired, not registered for breeding.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/886109696"
+    },
+    {
+     "label": "GRV FastTrack, trainer history",
+     "url": "https://fasttrack.grv.org.au/Dog/Trainer/886109696"
+    },
+    {
+     "label": "Results, Gawler 12 Apr 2026 R3",
+     "url": "https://www.thedogs.com.au/racing/gawler/2026-04-12/3/market-in-the-gardens-n-p-stake-pr1-division1"
+    }
+   ],
+   "starts": 19,
+   "wins": 1,
+   "seconds": 3,
+   "thirds": 1,
+   "prizemoney": 1600,
+   "trainers": [
+    {
+     "name": "Leigh Drganc",
+     "town": "Two Wells, SA",
+     "from": "2025-08-31",
+     "to": "2026-06-05"
+    }
+   ],
+   "bredOn": false
+  },
+  {
+   "id": "l2-unnamed-1",
+   "name": null,
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l2-unnamed-2",
+   "name": null,
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l2-unnamed-3",
+   "name": null,
+   "sex": "bitch",
+   "colour": "blue",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l2-unnamed-4",
+   "name": null,
+   "sex": "bitch",
+   "colour": "blue",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l2-unnamed-5",
+   "name": null,
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l2-unnamed-6",
+   "name": null,
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2022-12-10",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L2",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "mt-view-kimetto",
+   "name": "Mt. View Kimetto",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "deceased",
+   "summary": "7 starts, one second, $320. Injured at Traralgon in July 2026. GRV lists him as Retired (Deceased). Cause not public.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/989112779"
+    },
+    {
+     "label": "GRV FastTrack, trainer history",
+     "url": "https://fasttrack.grv.org.au/Dog/Trainer/989112779"
+    },
+    {
+     "label": "GRV stewards report, Traralgon 13 Jul 2026",
+     "url": "https://fasttrack.grv.org.au/RaceField/ViewRaces/1289861074"
+    }
+   ],
+   "starts": 7,
+   "wins": 0,
+   "seconds": 1,
+   "thirds": 0,
+   "prizemoney": 320,
+   "trainers": [
+    {
+     "name": "Trevor Whitford",
+     "town": "Willow Grove, VIC",
+     "from": "2026-05-07",
+     "to": "2026-09-24"
+    }
+   ],
+   "bredOn": false
+  },
+  {
+   "id": "pitman-go-jack",
+   "name": "Pitman Go Jack",
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "racing",
+   "summary": "6 starts, no wins, $75. Fell in the Gosford maiden final in November 2026 and fractured his right shoulder blade. GRV still lists him as Racing; he is stood down until about 18 January 2027.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, dog details",
+     "url": "https://fasttrack.grv.org.au/Dog/Details/989112777"
+    },
+    {
+     "label": "GWIC stewards report, Gosford 19 Nov 2026",
+     "url": "https://www.thedogs.com.au/attachments/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCT0VTRUFJPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--6fdbd39e3b8977a0385acc23e2c862e36c7359c1/Stewards%20Report%20for%20Gosford%2019_11_2026.pdf"
+    }
+   ],
+   "standDownUntil": "2027-01-18",
+   "starts": 6,
+   "wins": 0,
+   "seconds": 0,
+   "thirds": 0,
+   "prizemoney": 75,
+   "trainers": [
+    {
+     "name": "Joanne Brown",
+     "town": "Schofields, NSW",
+     "from": "2026-03-28",
+     "to": ""
+    }
+   ],
+   "bredOn": false
+  },
+  {
+   "id": "l3-unnamed-1",
+   "name": null,
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l3-unnamed-2",
+   "name": null,
+   "sex": "dog",
+   "colour": "black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l3-unnamed-3",
+   "name": null,
+   "sex": "bitch",
+   "colour": "black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l3-unnamed-4",
+   "name": null,
+   "sex": "bitch",
+   "colour": "white and black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+    }
+   ],
+   "bredOn": null
+  },
+  {
+   "id": "l3-unnamed-5",
+   "name": null,
+   "sex": "bitch",
+   "colour": "white and black",
+   "whelped": "2023-10-28",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "breeder": "Raymond Borda",
+   "litterId": "L3",
+   "status": "unknown",
+   "summary": "No recorded name. Whereabouts unknown.",
+   "sources": [
+    {
+     "label": "GRV FastTrack, litter details",
+     "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+    }
+   ],
+   "bredOn": null
+  }
+ ],
+ "litters": [
+  {
+   "id": "L0",
+   "sire": "Brett Lee",
+   "dam": "Aston Miley",
+   "serviceDate": "2018-01-25",
+   "whelpDate": "2018-04-01",
+   "pups": {
+    "dogs": 2,
+    "bitches": 5
+   },
+   "breeder": "Raymond Borda",
+   "authority": "VIC",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+   }
+  },
+  {
+   "id": "L1",
+   "sire": "Kinloch Brae",
+   "dam": "Aston Tatum",
+   "serviceDate": "2022-01-28",
+   "whelpDate": "2022-04-01",
+   "pups": {
+    "dogs": 3,
+    "bitches": 3
+   },
+   "breeder": "Raymond Borda",
+   "authority": "VIC",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+   }
+  },
+  {
+   "id": "L2",
+   "sire": "Good Odds Harada",
+   "dam": "Aston Tatum",
+   "serviceDate": "2022-10-09",
+   "whelpDate": "2022-12-10",
+   "pups": {
+    "dogs": 3,
+    "bitches": 5
+   },
+   "breeder": "Raymond Borda",
+   "authority": "VIC",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+   }
+  },
+  {
+   "id": "L3",
+   "sire": "Aston Kimetto",
+   "dam": "Aston Tatum",
+   "serviceDate": "2023-08-28",
+   "whelpDate": "2023-10-28",
+   "pups": {
+    "dogs": 4,
+    "bitches": 3
+   },
+   "breeder": "Raymond Borda",
+   "authority": "VIC",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+   }
+  }
+ ],
+ "events": [
+  {
+   "dogId": "aston-miley",
+   "date": "2017",
+   "type": "highlight",
+   "title": "Mum runs in the Melbourne Cup final",
+   "detail": "Aston Miley ran 7th. Her litter brother Aston Dee Bee won it. She was also 3rd in the Geelong Cup.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV news, 7 Dec 2017",
+    "url": "https://www.grv.org.au/news/2017/12/07/aston-breeding-triumph-dee-lights-borda/"
+   },
+   "chapter": "family"
+  },
+  {
+   "dogId": "aston-miley",
+   "date": "2018-01",
+   "type": "retired",
+   "title": "Mum retires to breeding",
+   "detail": "After 19 starts and 8 wins.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV news, 17 Jan 2018",
+    "url": "https://www.grv.org.au/news/2018/01/17/aston-miley-retired-breeding-barn/"
+   },
+   "chapter": "family"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2018-04-01",
+   "type": "born",
+   "title": "Betsy is born",
+   "detail": "Black bitch, one of 7 pups by Brett Lee out of Aston Miley. Bred by Raymond Borda in Victoria.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/292367078"
+   },
+   "chapter": "family"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2019-08-02",
+   "type": "named",
+   "title": "Named Aston Tatum",
+   "detail": "Her racing name. \"Betsy\" came later.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, dog details",
+    "url": "https://fasttrack.grv.org.au/Dog/Details/336135965"
+   },
+   "chapter": "family"
+  },
+  {
+   "dogId": "aston-rupee",
+   "date": "2022-08",
+   "type": "highlight",
+   "title": "Half-brother named Greyhound of the Year",
+   "detail": "Aston Rupee (KC And All x Aston Miley) was Victorian Greyhound of the Year for 2021/22.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV news, 19 Aug 2022",
+    "url": "https://www.grv.org.au/news/2022/08/19/simply-the-best-aston-rupee-crowned-victorian-greyhound-of-the-year/"
+   },
+   "chapter": "family"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2019-12-10",
+   "type": "trainer",
+   "title": "Goes to her first trainer",
+   "detail": "Jason Mackay, Richmond Vale, NSW.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, trainer history",
+    "url": "https://fasttrack.grv.org.au/Dog/Trainer/336135965"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-02-07",
+   "type": "race",
+   "title": "First race: a win",
+   "detail": "The Gardens, Newcastle, 400m. She won.",
+   "place": "The Gardens, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-07-06",
+   "type": "trainer",
+   "title": "New trainer",
+   "detail": "Mark Davidson, Brandy Hill, NSW.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, trainer history",
+    "url": "https://fasttrack.grv.org.au/Dog/Trainer/336135965"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-09-26",
+   "type": "highlight",
+   "title": "Her best stretch",
+   "detail": "26 Sep to 20 Nov 2020: 12 races, 8 wins, 2 seconds. In 7 of those wins she led at every point of the race where positions were recorded.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing",
+   "dateLabel": "Sep–Nov 2020"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-20",
+   "type": "highlight",
+   "title": "Wins her heat at Casino",
+   "detail": "484m. That got her into a Group 3 final.",
+   "place": "Casino, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-27",
+   "type": "race",
+   "title": "Group 3 final at Casino",
+   "detail": "She ran 8th. It was the only Group race of her career.",
+   "place": "Casino, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-12",
+   "type": "race",
+   "title": "Three and a half months off",
+   "detail": "No races from December 2020 to mid-March 2021. The records don't say why.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing",
+   "dateLabel": "Dec 2020 – Mar 2021"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-03-17",
+   "type": "race",
+   "title": "Back, and winning",
+   "detail": "Won at Wauchope, 384m. Won there again on 14 April.",
+   "place": "Wauchope, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-05-31",
+   "type": "retired",
+   "title": "Last race",
+   "detail": "Maitland, 400m, 4th. 53 starts, 22 wins, $44,130 in all.",
+   "place": "Maitland, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "The Greyhound Recorder, Aston Tatum",
+    "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+   },
+   "chapter": "racing"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2022-01-28",
+   "type": "bred",
+   "title": "Mated with Kinloch Brae",
+   "detail": "Registered with Greyhound Racing Victoria.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+   },
+   "chapter": "breeding"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2022-04-01",
+   "type": "litter",
+   "title": "First litter: 6 pups",
+   "detail": "3 dogs, 3 bitches, all black.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/757998497"
+   },
+   "chapter": "breeding"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2022-04-19",
+   "type": "trainer",
+   "title": "Trainer record ends",
+   "detail": "Her time with trainer Mark Davidson ends. Her first pups are already 18 days old.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, trainer history",
+    "url": "https://fasttrack.grv.org.au/Dog/Trainer/336135965"
+   },
+   "chapter": "breeding"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2022-12-10",
+   "type": "litter",
+   "title": "Second litter: 8 pups",
+   "detail": "By Good Odds Harada. 3 dogs, 5 bitches; three of them blue.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/829217148"
+   },
+   "chapter": "breeding"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2023-10-28",
+   "type": "litter",
+   "title": "Third litter: 7 pups",
+   "detail": "By Aston Kimetto. 4 dogs, 3 bitches; two white and black.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, litter details",
+    "url": "https://fasttrack.grv.org.au/Breeding/Details/939875019"
+   },
+   "chapter": "breeding"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "",
+   "type": "owner",
+   "title": "Breeding finished",
+   "detail": "GRV now lists her as Retired, Breeding Female – Inactive.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, dog details",
+    "url": "https://fasttrack.grv.org.au/Dog/Details/336135965"
+   },
+   "chapter": "breeding",
+   "dateLabel": "by 2026"
+  },
+  {
+   "dogId": "aston-cavill",
+   "date": "2024-04-29",
+   "type": "race",
+   "title": "Aston Cavill's only start",
+   "detail": "Shepparton, 390m, 7th. Trainer Emma Scott.",
+   "place": "Shepparton, VIC",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV results, Shepparton 29 Apr 2024",
+    "url": "https://fasttrack.grv.org.au/RaceField/ViewRaces/900972947?raceId=0"
+   }
+  },
+  {
+   "dogId": "aston-dublin",
+   "date": "2024-07-28",
+   "type": "race",
+   "title": "Aston Dublin's only start",
+   "detail": "Healesville, 350m, 8th. Trainer Michael Tharle.",
+   "place": "Healesville, VIC",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV results, Healesville 28 Jul 2024",
+    "url": "https://fasttrack.grv.org.au/RaceField/ViewRaces/1011984016?raceId=0"
+   }
+  },
+  {
+   "dogId": "miss-rubble",
+   "date": "2026-04-12",
+   "type": "race",
+   "title": "Miss Rubble at Gawler",
+   "detail": "5th of the field. Trainer Leigh Drganc.",
+   "place": "Gawler, SA",
+   "confidence": "stated",
+   "source": {
+    "label": "Results, Gawler 12 Apr 2026 R3",
+    "url": "https://www.thedogs.com.au/racing/gawler/2026-04-12/3/market-in-the-gardens-n-p-stake-pr1-division1"
+   }
+  },
+  {
+   "dogId": "miss-rubble",
+   "date": "2026-06-05",
+   "type": "retired",
+   "title": "Miss Rubble's trainer record ends",
+   "detail": "GRV lists her as Retired.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, trainer history",
+    "url": "https://fasttrack.grv.org.au/Dog/Trainer/886109696"
+   }
+  },
+  {
+   "dogId": "aston-elijah",
+   "date": "2026-12-04",
+   "type": "race",
+   "title": "Aston Elijah races again",
+   "detail": "Townsville, race 12. His 61st start, if he runs.",
+   "place": "Townsville, QLD",
+   "confidence": "stated",
+   "source": {
+    "label": "Field, Townsville 4 Dec 2026 R12",
+    "url": "https://www.thedogs.com.au/racing/townsville/2026-12-04/12/hara-s-herbie-at-stud"
+   }
+  },
+  {
+   "dogId": "mt-view-kimetto",
+   "date": "2026-05-07",
+   "type": "named",
+   "title": "Mt. View Kimetto is named",
+   "detail": "Trainer Trevor Whitford, Willow Grove, VIC.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV FastTrack, dog details",
+    "url": "https://fasttrack.grv.org.au/Dog/Details/989112779"
+   }
+  },
+  {
+   "dogId": "mt-view-kimetto",
+   "date": "2026-07-13",
+   "type": "injury",
+   "title": "Injured at Traralgon",
+   "detail": "350m maiden. Collided several times on the first turn and finished 8th. Vet: left front carpal (wrist) sprain, 14-day stand-down.",
+   "place": "Traralgon, VIC",
+   "confidence": "stated",
+   "source": {
+    "label": "GRV stewards report, Traralgon 13 Jul 2026",
+    "url": "https://fasttrack.grv.org.au/RaceField/ViewRaces/1289861074"
+   }
+  },
+  {
+   "dogId": "mt-view-kimetto",
+   "date": "2026-09-24",
+   "type": "deceased",
+   "title": "Mt. View Kimetto has died",
+   "detail": "His trainer record ends on 24 Sep 2026 and GRV lists him as Retired (Deceased). He was under 3. The cause is not public.",
+   "place": "",
+   "confidence": "inferred",
+   "source": {
+    "label": "GRV FastTrack, dog details",
+    "url": "https://fasttrack.grv.org.au/Dog/Details/989112779"
+   },
+   "dateLabel": "around Sep 2026"
+  },
+  {
+   "dogId": "pitman-go-jack",
+   "date": "2026-11-10",
+   "type": "race",
+   "title": "Pitman Go Jack makes a final",
+   "detail": "Gosford maiden heat, 4th, 1.5 lengths from the winner. Enough to reach the final.",
+   "place": "Gosford, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "Results, Gosford 10 Nov 2026 R1",
+    "url": "https://www.thedogs.com.au/racing/gosford/2026-11-10/1/welcome-to-gbota-gosford-maiden-heat-1-h"
+   }
+  },
+  {
+   "dogId": "pitman-go-jack",
+   "date": "2026-11-19",
+   "type": "injury",
+   "title": "Falls in the maiden final",
+   "detail": "Gosford, 388m. Came together with another runner on the turn out of the back straight and fell. Vet: right (off-side) scapula fracture, 60-day stand-down. Taken to a vet clinic.",
+   "place": "Gosford, NSW",
+   "confidence": "stated",
+   "source": {
+    "label": "GWIC stewards report, Gosford 19 Nov 2026",
+    "url": "https://www.thedogs.com.au/attachments/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCT0VTRUFJPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--6fdbd39e3b8977a0385acc23e2c862e36c7359c1/Stewards%20Report%20for%20Gosford%2019_11_2026.pdf"
+   }
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2026-05",
+   "type": "rescue",
+   "title": "Surrendered to Greyt Greys Rescue",
+   "detail": "Victoria. She waited about 4 to 5 months for a home.",
+   "place": "",
+   "confidence": "stated",
+   "source": {
+    "label": "Betsy's family",
+    "url": ""
+   },
+   "chapter": "rescue"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2026-10",
+   "type": "adopted",
+   "title": "Comes home",
+   "detail": "Adopted by us. Exact date to come.",
+   "place": "",
+   "confidence": "inferred",
+   "source": {
+    "label": "Betsy's family",
+    "url": ""
+   },
+   "chapter": "home",
+   "dateLabel": "Sep–Oct 2026"
+  }
+ ],
+ "races": [
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-02-07",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "M",
+   "finish": 1,
+   "time_s": 23.69,
+   "margin_lengths": 0.25,
+   "starting_price": 1.33,
+   "in_run": "51",
+   "winner_or_second": "Leopard Tree"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-02-14",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "5",
+   "finish": 1,
+   "time_s": 22.86,
+   "margin_lengths": 2.0,
+   "starting_price": 3.0,
+   "in_run": "22",
+   "winner_or_second": "Madison Envy"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-02-21",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "5",
+   "finish": 1,
+   "time_s": 22.88,
+   "margin_lengths": 4.25,
+   "starting_price": 1.95,
+   "in_run": "21",
+   "winner_or_second": "Mercy Rains"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-02-28",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "X45",
+   "finish": 1,
+   "time_s": 22.7,
+   "margin_lengths": 7.5,
+   "starting_price": 1.9,
+   "in_run": "11",
+   "winner_or_second": "I'm Seeking"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-03-06",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 3,
+   "time_s": 23.46,
+   "margin_lengths": 11.0,
+   "starting_price": 4.0,
+   "in_run": "54",
+   "winner_or_second": "Laurie's Flyer"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-03-12",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "X45",
+   "finish": 1,
+   "time_s": 22.27,
+   "margin_lengths": 4.0,
+   "starting_price": 5.5,
+   "in_run": "31",
+   "winner_or_second": "Double 'em Up"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-03-31",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 272,
+   "grade": "FFA",
+   "finish": 4,
+   "time_s": 15.86,
+   "margin_lengths": 5.0,
+   "starting_price": 1.5,
+   "in_run": "53",
+   "winner_or_second": "Luchador"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-04-13",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 1,
+   "time_s": 22.39,
+   "margin_lengths": 4.25,
+   "starting_price": 2.6,
+   "in_run": "11",
+   "winner_or_second": "Bill Bath"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-04-17",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 23.02,
+   "margin_lengths": 2.25,
+   "starting_price": 1.5,
+   "in_run": "11",
+   "winner_or_second": "Rio Dixie"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-04-21",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "X34",
+   "finish": 1,
+   "time_s": 22.74,
+   "margin_lengths": 6.0,
+   "starting_price": 1.25,
+   "in_run": "21",
+   "winner_or_second": "Wild Flames"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-04-27",
+   "track": "Maitland (NSW)",
+   "distance_m": 450,
+   "grade": "X45",
+   "finish": 3,
+   "time_s": 25.74,
+   "margin_lengths": 9.25,
+   "starting_price": 2.75,
+   "in_run": "12",
+   "winner_or_second": "Aston Maeve"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-05-08",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 4,
+   "time_s": 23.19,
+   "margin_lengths": 8.0,
+   "starting_price": 4.0,
+   "in_run": "55",
+   "winner_or_second": "Blue Bronte"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-05-22",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 515,
+   "grade": "5",
+   "finish": 1,
+   "time_s": 30.04,
+   "margin_lengths": 0.75,
+   "starting_price": 2.6,
+   "in_run": "511",
+   "winner_or_second": "Miss Blue Ivy"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-05-29",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 515,
+   "grade": "FFA",
+   "finish": 4,
+   "time_s": 29.93,
+   "margin_lengths": 1.75,
+   "starting_price": 2.9,
+   "in_run": "111",
+   "winner_or_second": "Knight's Page"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-06-04",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 2,
+   "time_s": 22.43,
+   "margin_lengths": 1.25,
+   "starting_price": 5.5,
+   "in_run": "23",
+   "winner_or_second": "Straight Shift"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-06-11",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 6,
+   "time_s": 22.88,
+   "margin_lengths": 6.25,
+   "starting_price": 2.4,
+   "in_run": "34",
+   "winner_or_second": "Haas"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-06-19",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 3,
+   "time_s": 23.14,
+   "margin_lengths": 6.0,
+   "starting_price": 3.5,
+   "in_run": "54",
+   "winner_or_second": "Rum Chaser"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-07-03",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 272,
+   "grade": "FFA",
+   "finish": 5,
+   "time_s": 15.97,
+   "margin_lengths": 11.0,
+   "starting_price": 1.65,
+   "in_run": "55",
+   "winner_or_second": "Greek Bombshell"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-07-13",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.54,
+   "margin_lengths": 0.75,
+   "starting_price": 1.8,
+   "in_run": "11",
+   "winner_or_second": "General George"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-07-17",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 8,
+   "time_s": 23.5,
+   "margin_lengths": 8.75,
+   "starting_price": 3.25,
+   "in_run": "777",
+   "winner_or_second": "My Sapphire"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-07-20",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 2,
+   "time_s": 22.54,
+   "margin_lengths": 0.05,
+   "starting_price": 7.5,
+   "in_run": "11",
+   "winner_or_second": "Leonardo Pearl"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-07-27",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.59,
+   "margin_lengths": 1.0,
+   "starting_price": 2.25,
+   "in_run": "11",
+   "winner_or_second": "Leonardo Pearl"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-08-03",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.43,
+   "margin_lengths": 4.25,
+   "starting_price": 2.0,
+   "in_run": "21",
+   "winner_or_second": "Rum Chaser"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-08-10",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 2,
+   "time_s": 22.72,
+   "margin_lengths": 3.75,
+   "starting_price": 3.5,
+   "in_run": "12",
+   "winner_or_second": "Jet Jackson"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-08-17",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 3,
+   "time_s": 22.73,
+   "margin_lengths": 4.5,
+   "starting_price": 2.6,
+   "in_run": null,
+   "winner_or_second": "Haas"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-08-21",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 2,
+   "time_s": 22.66,
+   "margin_lengths": 1.0,
+   "starting_price": 5.0,
+   "in_run": "32",
+   "winner_or_second": "General Cortez"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-08-28",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 3,
+   "time_s": 22.79,
+   "margin_lengths": 2.5,
+   "starting_price": 7.5,
+   "in_run": "53",
+   "winner_or_second": "Blue Bronte"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-08-31",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 5,
+   "time_s": 22.75,
+   "margin_lengths": 6.0,
+   "starting_price": 4.5,
+   "in_run": "55",
+   "winner_or_second": "Ebby Infrared"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-09-12",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 515,
+   "grade": "NG",
+   "finish": 6,
+   "time_s": 30.12,
+   "margin_lengths": 10.75,
+   "starting_price": 14.0,
+   "in_run": "556",
+   "winner_or_second": "Seen Around"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-09-18",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 515,
+   "grade": "X45",
+   "finish": 2,
+   "time_s": 29.8,
+   "margin_lengths": 4.0,
+   "starting_price": 3.25,
+   "in_run": "222",
+   "winner_or_second": "Manton Blaze"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-09-26",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 515,
+   "grade": "X45",
+   "finish": 1,
+   "time_s": 29.76,
+   "margin_lengths": 1.0,
+   "starting_price": 1.25,
+   "in_run": "111",
+   "winner_or_second": "Halcyon Prince"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-02",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 2,
+   "time_s": 22.66,
+   "margin_lengths": 0.5,
+   "starting_price": 1.95,
+   "in_run": "11",
+   "winner_or_second": "Fabio Lass"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-05",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.21,
+   "margin_lengths": 1.25,
+   "starting_price": 2.0,
+   "in_run": "11",
+   "winner_or_second": "Speed Predator"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-12",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.32,
+   "margin_lengths": 0.25,
+   "starting_price": 1.45,
+   "in_run": "11",
+   "winner_or_second": "Speed Predator"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-17",
+   "track": "Wauchope (NSW)",
+   "distance_m": 384,
+   "grade": "NG",
+   "finish": 4,
+   "time_s": 21.83,
+   "margin_lengths": 3.0,
+   "starting_price": 2.25,
+   "in_run": null,
+   "winner_or_second": "Alquist"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-23",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.63,
+   "margin_lengths": 7.0,
+   "starting_price": 1.4,
+   "in_run": "11",
+   "winner_or_second": "Time Violation"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-27",
+   "track": "Gosford (NSW)",
+   "distance_m": 388,
+   "grade": "FFA",
+   "finish": 2,
+   "time_s": 22.2,
+   "margin_lengths": 1.75,
+   "starting_price": 2.0,
+   "in_run": "222",
+   "winner_or_second": "Laurie's Flyer"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-10-31",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.83,
+   "margin_lengths": 4.0,
+   "starting_price": 1.5,
+   "in_run": "21",
+   "winner_or_second": "Sailor Boy"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-06",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 4,
+   "time_s": 23.02,
+   "margin_lengths": 7.0,
+   "starting_price": 8.0,
+   "in_run": "43",
+   "winner_or_second": "Blue Bronte"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-09",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.25,
+   "margin_lengths": 4.75,
+   "starting_price": 2.5,
+   "in_run": "11",
+   "winner_or_second": "Finefeuiaki"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-13",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 1,
+   "time_s": 22.61,
+   "margin_lengths": 1.0,
+   "starting_price": 5.5,
+   "in_run": "11",
+   "winner_or_second": "Blue Bronte"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-20",
+   "track": "Casino (NSW)",
+   "distance_m": 484,
+   "grade": "SH",
+   "finish": 1,
+   "time_s": 27.54,
+   "margin_lengths": 2.0,
+   "starting_price": 7.5,
+   "in_run": "111",
+   "winner_or_second": "Jasper The Jet"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2020-11-27",
+   "track": "Casino (NSW)",
+   "distance_m": 484,
+   "grade": "GRP3",
+   "finish": 8,
+   "time_s": 28.43,
+   "margin_lengths": 16.75,
+   "starting_price": 10.0,
+   "in_run": "378",
+   "winner_or_second": "Phantom Bonnie"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-03-17",
+   "track": "Wauchope (NSW)",
+   "distance_m": 384,
+   "grade": "NG",
+   "finish": 1,
+   "time_s": 22.57,
+   "margin_lengths": 1.75,
+   "starting_price": 3.75,
+   "in_run": null,
+   "winner_or_second": "Special Quality"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-04-03",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 3,
+   "time_s": 22.93,
+   "margin_lengths": 5.75,
+   "starting_price": 6.0,
+   "in_run": "33",
+   "winner_or_second": "Happy Dash"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-04-07",
+   "track": "Taree (NSW)",
+   "distance_m": 314,
+   "grade": "NG",
+   "finish": 2,
+   "time_s": 18.34,
+   "margin_lengths": 5.5,
+   "starting_price": 2.4,
+   "in_run": "32",
+   "winner_or_second": "Ms Vuitton"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-04-14",
+   "track": "Wauchope (NSW)",
+   "distance_m": 384,
+   "grade": "NG",
+   "finish": 1,
+   "time_s": 21.35,
+   "margin_lengths": 0.5,
+   "starting_price": 2.5,
+   "in_run": null,
+   "winner_or_second": "Arctic Kingdom"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-04-17",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 2,
+   "time_s": 23.04,
+   "margin_lengths": 5.25,
+   "starting_price": 3.75,
+   "in_run": "43",
+   "winner_or_second": "Hudson Bolt"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-04-26",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 4,
+   "time_s": 23.02,
+   "margin_lengths": 5.25,
+   "starting_price": 2.4,
+   "in_run": "455",
+   "winner_or_second": "Verstappen"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-05-12",
+   "track": "Wauchope (NSW)",
+   "distance_m": 384,
+   "grade": "FFA",
+   "finish": 5,
+   "time_s": 22.08,
+   "margin_lengths": 8.75,
+   "starting_price": 3.0,
+   "in_run": null,
+   "winner_or_second": "Scraping By"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-05-22",
+   "track": "The Gardens (Newcastle, NSW)",
+   "distance_m": 400,
+   "grade": "NG",
+   "finish": 5,
+   "time_s": 23.04,
+   "margin_lengths": 5.75,
+   "starting_price": 6.5,
+   "in_run": "55",
+   "winner_or_second": "Rose Of Lachlan"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-05-27",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 5,
+   "time_s": 22.88,
+   "margin_lengths": 8.75,
+   "starting_price": 17.0,
+   "in_run": "255",
+   "winner_or_second": "Ebby Infrared"
+  },
+  {
+   "dogId": "aston-tatum",
+   "date": "2021-05-31",
+   "track": "Maitland (NSW)",
+   "distance_m": 400,
+   "grade": "FFA",
+   "finish": 4,
+   "time_s": 22.58,
+   "margin_lengths": 6.25,
+   "starting_price": 21.0,
+   "in_run": "434",
+   "winner_or_second": "Ebby Infrared"
+  }
+ ],
+ "racesSource": {
+  "label": "The Greyhound Recorder, Aston Tatum",
+  "url": "https://www.thegreyhoundrecorder.com.au/greyhounds/aston-tatum/"
+ }
+}
