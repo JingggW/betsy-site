@@ -17,7 +17,7 @@ window.BETSY_TRAVEL = {
     "searoad": {
       "t": "Searoad Ferries",
       "u": "https://www.searoad.com.au/ferry",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "mornpen": {
       "t": "Mornington Peninsula Shire: dogs",
@@ -77,12 +77,12 @@ window.BETSY_TRAVEL = {
     "pawmobile": {
       "t": "Pawmobile: regular services",
       "u": "https://pawmobile.com.au/our-services/our-regular-services/",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "sharp": {
       "t": "Sharp Airlines: carriage of animals",
       "u": "https://sharpairlines.com.au/travel-information/transporting-pets",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "virgin": {
       "t": "Virgin Australia: Pets in Cabin",
@@ -132,7 +132,7 @@ window.BETSY_TRAVEL = {
     "vline": {
       "t": "V/Line: bikes, luggage & animals",
       "u": "https://aws-public.vline.com.au/Fares-general-info/Bikes-Luggage-Animals",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "tnDay": {
       "t": "Travelnuity: dog-friendly day trips from Melbourne",
@@ -152,17 +152,17 @@ window.BETSY_TRAVEL = {
     "wpf": {
       "t": "Western Port Ferries: service info",
       "u": "https://westernportferries.com.au/service-updates",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "ppf": {
       "t": "Port Phillip Ferries: Geelong ↔ Portarlington",
       "u": "https://www.portphillipferries.com.au/tickets-times/geelong-to-portarlington",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "uber": {
       "t": "Uber: Uber Pet goes national",
       "u": "https://www.uber.com/au/en/newsroom/uberpet-goes-national/",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     "uberFee": {
       "t": "Uber: Uber Pet launch (surcharge)",
@@ -554,7 +554,7 @@ window.BETSY_TRAVEL = {
       "src": [
         "wpf"
       ],
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "mornington",
@@ -791,7 +791,7 @@ window.BETSY_TRAVEL = {
       "src": [
         "sharp"
       ],
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "adelaide",
