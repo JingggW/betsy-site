@@ -17,17 +17,17 @@ window.BETSY_TRAVEL = {
     "searoad": {
       "t": "Searoad Ferries",
       "u": "https://www.searoad.com.au/ferry",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "mornpen": {
       "t": "Mornington Peninsula Shire: dogs",
       "u": "https://www.mornpen.vic.gov.au/Your-Property/Animals-and-Pets/Dogs-on-the-Peninsula",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-12-14"
     },
     "pi": {
       "t": "Travelnuity: dog-friendly Phillip Island",
       "u": "https://www.travelnuity.com/dog-friendly-phillip-island/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-12-14"
     },
     "piBeach": {
       "t": "Travelnuity: Phillip Island dog beach",
@@ -37,7 +37,7 @@ window.BETSY_TRAVEL = {
     "gor": {
       "t": "GreatOceanRoad.com.au: dog-friendly trip",
       "u": "https://greatoceanroad.com.au/plan/dog-friendly/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-12-14"
     },
     "apollo": {
       "t": "Travelnuity: dog-friendly Apollo Bay",
@@ -77,12 +77,12 @@ window.BETSY_TRAVEL = {
     "pawmobile": {
       "t": "Pawmobile: regular services",
       "u": "https://pawmobile.com.au/our-services/our-regular-services/",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "sharp": {
       "t": "Sharp Airlines: carriage of animals",
       "u": "https://sharpairlines.com.au/travel-information/transporting-pets",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "virgin": {
       "t": "Virgin Australia: Pets in Cabin",
@@ -92,7 +92,7 @@ window.BETSY_TRAVEL = {
     "dogmovers": {
       "t": "Dogmovers: 2026 interstate price guide",
       "u": "https://dogmovers.com.au/pet-transport-costs-australia/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-12-14"
     },
     "kiPets": {
       "t": "SeaLink: taking pets to Kangaroo Island",
@@ -132,17 +132,17 @@ window.BETSY_TRAVEL = {
     "vline": {
       "t": "V/Line: bikes, luggage & animals",
       "u": "https://aws-public.vline.com.au/Fares-general-info/Bikes-Luggage-Animals",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "tnDay": {
       "t": "Travelnuity: dog-friendly day trips from Melbourne",
       "u": "https://www.travelnuity.com/dog-friendly-day-trips-melbourne/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-12-14"
     },
     "tnTrains": {
       "t": "Travelnuity: dog-friendly historic train rides",
       "u": "https://www.travelnuity.com/dog-friendly-historic-train-rides-australia/",
-      "last_verified": "2026-11-22"
+      "last_verified": "2026-12-14"
     },
     "tnGetaway": {
       "t": "Travelnuity: dog-friendly getaways from Melbourne",
@@ -152,17 +152,17 @@ window.BETSY_TRAVEL = {
     "wpf": {
       "t": "Western Port Ferries: service info",
       "u": "https://westernportferries.com.au/service-updates",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "ppf": {
       "t": "Port Phillip Ferries: Geelong ↔ Portarlington",
       "u": "https://www.portphillipferries.com.au/tickets-times/geelong-to-portarlington",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "uber": {
       "t": "Uber: Uber Pet goes national",
       "u": "https://www.uber.com/au/en/newsroom/uberpet-goes-national/",
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     "uberFee": {
       "t": "Uber: Uber Pet launch (surcharge)",
@@ -554,7 +554,7 @@ window.BETSY_TRAVEL = {
       "src": [
         "wpf"
       ],
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     {
       "id": "mornington",
@@ -791,7 +791,7 @@ window.BETSY_TRAVEL = {
       "src": [
         "sharp"
       ],
-      "last_verified": "2026-11-24"
+      "last_verified": "2026-12-14"
     },
     {
       "id": "adelaide",
